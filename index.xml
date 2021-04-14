@@ -65,7 +65,7 @@ Via the user interface Go in the PrestaShop back office, open the &amp;ldquo;Web
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/development/database/db/</guid>
-      <description>Using the database with the Db class Get link to the database &amp;lt;?php /** * @var \Db $db */ $db = \Db::getInstance(); The first call to this method initialize the link to the database, and return the same link to all the next calls. $db in this example will be reused in all the next examples.
+      <description>Using the database with the Db class Initialize connection to database &amp;lt;?php /** * @var \Db $db */ $db = \Db::getInstance(); The first call to this method initializes the link to the database, and return the same link to all the next calls. $db in this example will be reused in all the next examples.
 Db class methods Execute a raw SQL request (SELECT only) &amp;lt;?php $request = &amp;#39;SELECT `id_table` FROM `&amp;#39; .</description>
     </item>
     
@@ -299,7 +299,7 @@ Creating a front controller In order to have a front controller read by PrestaSh
       
       <guid>https://devdocs.prestashop.com/1.7/scale/benchmark/front-office/</guid>
       <description>How to benchmark your PrestaShop Shop (Front-office) Automatically benchmark with Gatling (recommended) Follow instruction on Back-Office benchmark page to get a pre-populated shop and to run Gatling scenarios on it.
-Prestashop performance project on Github includes Front-Office scenarios you can edit to get your own scenarios running.
+PrestaShop performance project on Github includes Front-Office scenarios you can edit to get your own scenarios running.
 Benchmark with Siege tool Benchmark methodology In order to benchmark the performances of your shop, you will use the siege testing tool. Try to always use the latest available version HERE.</description>
     </item>
     
@@ -375,10 +375,8 @@ How to add row actions to Grid? Let&amp;rsquo;s take an example from Category gr
       <guid>https://devdocs.prestashop.com/1.7/modules/concepts/hooks/list-of-hooks/</guid>
       <description>List of hooks in PrestaShop 1.7 Update notes A couple of hooks were modified between 1.7.0.x and 1.7.1.x.
  actionDeleteProductInCartAfter has been divided into two hooks:  actionObjectProductInCartDeleteBefore. actionObjectProductInCartDeleteAfter.   displayProductButtons has been renamed into displayProductAdditionalInfo.
-Don’t worry, we kept an alias :)  Full list Search hooks No hooks found
-   action&amp;lt;AdminControllerClassName&amp;gt;&amp;lt;Action&amp;gt;After Called after performing &amp;lt;Action&amp;gt; in any &amp;lt;AdminController&amp;gt; Located in: /classes/controller/AdminController.php
-Parameters:
-&amp;lt;?php array( &amp;#39;controller&amp;#39; =&amp;gt; (AdminController), &amp;#39;return&amp;#39; =&amp;gt; (mixed) );  action&amp;lt;AdminControllerClassName&amp;gt;&amp;lt;Action&amp;gt;Before Called before performing &amp;lt;Action&amp;gt; in any &amp;lt;AdminController&amp;gt; Located in: /classes/controller/AdminController.</description>
+Don’t worry, we kept an alias :)  Full list Search tip: Some hooks are generated dynamically, so their names are documented in a generic way.
+For example, actionAdminCustomersFormModifier is documented as action&amp;lt;AdminControllerClassName&amp;gt;FormModifier, so you won&amp;rsquo;t find it if you search for the exact name.</description>
     </item>
     
     <item>
@@ -454,7 +452,7 @@ Let&amp;rsquo;s add hook related code to main module class demovieworderhooks:
       
       <guid>https://devdocs.prestashop.com/1.7/scale/benchmark/back-office/</guid>
       <description>How to benchmark your PrestaShop Shop (Back-office) Benchmark methodology In order to benchmark the performances of the backoffice of your shop, you will use the Gatling testing tool.
- Note: Backoffice benchmark is only possible starting with prestashop 1.7.4.0!
+ Note: Backoffice benchmark is only possible starting with PrestaShop 1.7.4.0!
   If you want still want to run the test for version &amp;lt; 1.7.4.0, take a look at this PR: https://github.com/PrestaShop/PrestaShop/pull/8876
  What is Gatling? Gatling is a stress tool. Development is currently focusing on HTTP support.</description>
     </item>
@@ -494,18 +492,6 @@ Let&amp;rsquo;s add hook related code to main module class demovieworderhooks:
       <guid>https://devdocs.prestashop.com/1.7/development/database/objectmodel/</guid>
       <description>The ObjectModel class When needing to dive deep, you have to use the ObjectModel class. This is the main object of PrestaShop’s object model. It can be overridden… with precaution.
 It is an Active Record kind of class (see: Active record pattern). The table attributes or view attributes of PrestaShop’s database are encapsulated in this class. Therefore, the class is tied to a database record. After the object has been instantiated, a new record is added to the database.</description>
-    </item>
-    
-    <item>
-      <title>Release a native PrestaShop module</title>
-      <link>https://devdocs.prestashop.com/1.7/project/release/release-a-native-ps-module/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/release/release-a-native-ps-module/</guid>
-      <description>Release a new version of a native PrestaShop module Some modules are embedded within PrestaShop ZIP archives and loaded through Composer package manager. They consequently are listed in the composer.json of the Core project.
-This is what we call &amp;ldquo;native PrestaShop modules&amp;rdquo;. The source code of these modules is hosted on GitHub.
-This page explains what is needed to release these modules.
-Requirements Mandatory requirements The module should be valid which means:</description>
     </item>
     
     <item>
@@ -655,16 +641,6 @@ git push origin add-emoticons-support  You will need to use your GitHub credenti
 API call First check if the configuration already exists by using filters and display parameters /api/configurations/?display=[id,name,value]&amp;amp;filter[name]=[PS_MULTISHOP_FEATURE_ACTIVE]
 Create configuration If the configuration doesn&amp;rsquo;t exist yet, you will receive an empty list:
 &amp;lt;?xml version=&amp;#34;1.0&amp;#34; encoding=&amp;#34;UTF-8&amp;#34;?&amp;gt; &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;configurations&amp;gt; &amp;lt;/configurations&amp;gt; &amp;lt;/prestashop&amp;gt; So you need to POST on the configuration API /api/configurations/ to create this new value</description>
-    </item>
-    
-    <item>
-      <title>Release a new PrestaShop version</title>
-      <link>https://devdocs.prestashop.com/1.7/project/release/release-a-new-version-of-prestashop/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/release/release-a-new-version-of-prestashop/</guid>
-      <description>Release a new PrestaShop version Overview What does it mean, &amp;ldquo;to release a new version of &amp;ldquo;PrestaShop&amp;rdquo;? Actually many different answers are eligible.
-You could say that &amp;ldquo;a new version of PrestaShop is released when there is a new release on the GitHub repository&amp;rdquo;. Or you could say &amp;ldquo;a new version of PrestaShop is released when I can download a new version on prestashop.com&amp;rdquo;. You could also say &amp;ldquo;a new version of PrestaShop is released when the auto-upgrade module allows to upgrade to this new version&amp;rdquo;.</description>
     </item>
     
     <item>
@@ -892,8 +868,20 @@ REST defines roughly a style of software architecture, which promotes the use of
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/basics/keeping-up-to-date/backup/</guid>
-      <description>How to backup PrestaShop Before starting anything, you must think first about safety. Any modification made on a shop could break it, so you must make sure all your data has been backed up before going further. This basically implies saving two things: your files and your database.
-We will give you all the details you may need to run an upgrade, but we can’t be held responsible for any damage caused to your shop during the process.</description>
+      <description>How to backup PrestaShop Important
+It is strongly recommended not to leave your backups at the root of your store or in another place where could be exposed on publicly.
+ Before starting anything, you must think first about safety. Any modification made on a shop could break it, so you must make sure all your data has been backed up before going further. This basically implies saving two things: your files and your database.</description>
+    </item>
+    
+    <item>
+      <title>How to become a maintainer</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/how-to-become-a-maintainer/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/how-to-become-a-maintainer/</guid>
+      <description>How to become a maintainer In the PrestaShop project, maintainers are contributors with merge rights.
+The maintainer status is a position of great power, but it also carries great responsibility. As gatekeepers to the project&amp;rsquo;s code, maintainers are ultimately responsible for every contribution that is included in the project.
+Requirements to become a maintainer  Active participation in the project  Display a record of several accepted, quality Pull Requests having received little or no objections from maintainers.</description>
     </item>
     
     <item>
@@ -955,10 +943,18 @@ Layout {% extends &amp;#39;@MailThemes/modern/core/order_conf.html.twig&amp;#39;
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/contribute/contribute-reporting-issues/</guid>
-      <description>How to use GitHub to report an issue PrestaShop is using GitHub to track bugs and issues. This is the best place to describe bugs you are witnessing on your PrestaShop installation, and have the developers try to fix it.
-Creating your account To participate, you need to create an account to use the bug tracker.
-Create your account here.
-Fill all fields and validate your account request, then follow the different steps.</description>
+      <description>How to use GitHub to report an issue PrestaShop uses GitHub to track bugs and issues. This is the best place to report the bugs you are witnessing on your PrestaShop shop.
+You need a free GitHub account to collaborate. If you don&amp;rsquo;t have one yet, you can create it here. Creating an issue To create your first issue, go to the list of issues and click on the &amp;ldquo;New issue&amp;rdquo; button on the right.</description>
+    </item>
+    
+    <item>
+      <title>HtmlColumn reference</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/grid/columns-reference/html/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/grid/columns-reference/html/</guid>
+      <description>HtmlColumn Type  Displays raw data without any escaping. Can be used to display HTML in grid.
+Available options    Properties Type Expected value     field string required The record field name that the column displays.    Example usage &amp;lt;?php use PrestaShop\PrestaShop\Core\Grid\Column\Type\Common\HtmlColumn; use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection; $htmlColumn = new HtmlColumn(&amp;#39;description&amp;#39;); $htmlColumn-&amp;gt;setName(&amp;#39;Description&amp;#39;); $htmlColumn-&amp;gt;setOptions([ &amp;#39;field&amp;#39; =&amp;gt; &amp;#39;description&amp;#39;, ]); $columns = new ColumnCollection(); $columns-&amp;gt;add($htmlColumn); </description>
     </item>
     
     <item>
@@ -1000,6 +996,19 @@ Available options    Properties Type Expected value     field string required Th
 Different kind of pages Back-Office pages can be classified in four categories:
  Configuration / Settings Form pages  These pages allow the user to modify configuration settings in PrestaShop.
 Listing pages  These pages allow the user to browse PrestaShop content using listings.</description>
+    </item>
+    
+    <item>
+      <title>Preliminary tasks</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/preliminary-tasks/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/preliminary-tasks/</guid>
+      <description>Preliminary tasks Before you can start your build, you must make sure that the project is ready to be built.
+1. Create the new version in Addons Marketplace and update native module compatibility This step requires special rights.
+Ask a maintainer from the PrestaShop Company with administrative rights on the Addons Marketplace to perform this step.
+ This only needs to be done once per release.
+(i.e. if done for a beta, it doesn&amp;rsquo;t need to be performed again for the final release).</description>
     </item>
     
     <item>
@@ -1158,6 +1167,17 @@ Available options    Properties Type Expected value     bulk_field string requir
     </item>
     
     <item>
+      <title>Create the build</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/create-build/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/create-build/</guid>
+      <description>Create a build package Once preliminary tasks have been completed, the project is ready to be built.
+1. Communicate Starting this step means that the Development phase of this release is over. Before you go further, make sure to tick the &amp;ldquo;Development&amp;rdquo; box in the Release Tracker GitHub issue (there is one per version, see the 1.7.6.6 example).
+2. Create a local branch for your build The following tasks will require you to perform changes and submit them as a Pull Request.</description>
+    </item>
+    
+    <item>
       <title>CRUD Forms</title>
       <link>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/forms/crud-forms/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1274,6 +1294,18 @@ Available options    Properties Type Expected value     id_field string required
       <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/forms/settings-forms/</guid>
       <description>Settings Forms Introduction In PrestaShop, there are a lots of settings forms that require a unified way to handle of them. To move the settings creation and update out of controllers the following components are being used:
  Form Data Provider - responsible for options data retrieval and saving the data. Form Handler - responsible for building the form.  Form Data Providers In order to load existing data into the form (when editing, for instance) and save the form data (when the form is submitted), you need to create and register a Form Data Provider.</description>
+    </item>
+    
+    <item>
+      <title>Summary of how GitHub Issues and Pull Requests are processed</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/summary-github-lifecycle/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/summary-github-lifecycle/</guid>
+      <description>Summary of how GitHub Issues and Pull Requests are processed GitHub is the main tool used by maintainers to manage the PrestaShop project.
+This page quickly describes how Issues and Pull Requests are processed on GitHub.
+The teams On GitHub, there are mainly three teams working together on the project.
+ Product Team: this team takes care of the product vision of the software. It has Product Managers, UX Designers and Wording Managers.</description>
     </item>
     
     <item>
@@ -1416,6 +1448,28 @@ Available HTTP methods Most resources can be accessed in a REST manner, with the
     </item>
     
     <item>
+      <title>Release publicly</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/release-publicly/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/release-publicly/</guid>
+      <description>Release the version publicly Once the QA team has greenlighted your build, you can move forward with the public release.
+Make certain you have go for publish! Also, avoid starting this process after 4 PM or on a Friday. 1. Merge security PRs on GitHub If there are unmerged security PRs:
+ Merge them on GitHub and publishing their security advisories. Rebase the local build branch that you created on the previous step to remove the merge commits from the security PRs you merged manually before.</description>
+    </item>
+    
+    <item>
+      <title>Reviewing Pull Requests</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/reviewing-pull-requests/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/reviewing-pull-requests/</guid>
+      <description>Reviewing Pull Requests The code review process is generally regarded as a good practice and is adopted by hundreds of software projects around the world.
+It provides lot of benefits:
+ it helps spotting errors in the code, because we all make mistakes and it can be hard to find one&amp;rsquo;s own mistakes. it helps improving code quality not only by ensuring it&amp;rsquo;s readable and understandable, but also by pinpointing design, performance or security issues that may have been unintentionally introduced by the author.</description>
+    </item>
+    
+    <item>
       <title>Supported branches</title>
       <link>https://devdocs.prestashop.com/1.7/contribute/contribution-guidelines/supported-branches/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1491,6 +1545,20 @@ How to contribute Contributors wishing to edit a module&amp;rsquo;s files should
       <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/controller-routing/</guid>
       <description>Controller and Routing Modern/Symfony Controllers Read the Symfony documentation on Controllers and Routing. Every migrated page needs one or more Controllers: if you consider that a legacy Controller needs to be split into multiple controllers (for example: different URLs), it&amp;rsquo;s the right time to do it.
 New controllers should be placed in the src/PrestaShopBundle/Controller/Admin folder. Starting on 1.7.3, controllers are being progressively organized in sub-folders following the Back Office menu. For instance, if you are migrating a page located into &amp;ldquo;Advanced Parameters&amp;rdquo; section, put it into src/PrestaShop/Controller/Admin/Configure/AdvancedParameters.</description>
+    </item>
+    
+    <item>
+      <title>Final steps</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/final-steps/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/releasing-prestashop/final-steps/</guid>
+      <description>Final steps 1. Update API stream for 1-click upgrade This should only be done for stable releases.
+(i.e. if not for betas and RCs).
+ This step requires special rights.
+Ask a maintainer from the PrestaShop Company with administrative rights on the PrestaShop API repository to perform this step.
+ Once this step is done, update the Release Tracker GitHub issue by ticking the &amp;ldquo;Available for upgrade&amp;rdquo; box.
+2. Create Docker images for the new version  Checkout the project and create a new branch Modify the file versions.</description>
     </item>
     
     <item>
@@ -1654,7 +1722,7 @@ The employee&amp;rsquo;s name field.</description>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/development/components/global-components/</guid>
-      <description>Global JavaScript components?  It&amp;rsquo;s a new system available since the 1.7.8 version mainly created for module developers, which allow you to use components we already use in the core without importing it. Here is the ADR where we decided what we should do to avoid this problem.
+      <description>Global JavaScript components  It&amp;rsquo;s a new system available since the 1.7.8 version mainly created for module developers, which allow you to use components we already use in the core without importing it. Here is the ADR where we decided what we should do to avoid this problem.
 You are now able to use components we expose to the window.prestashop.component object without importing anything.
 This object contains two attributes:
  component which contain some components you can instantiate; instance which contains every instances of initiated components.</description>
@@ -1714,12 +1782,15 @@ How do we use the UIKit? We use it by adding it into our npm dependency, and the
     </item>
     
     <item>
-      <title>Activate a language in PrestaShop</title>
-      <link>https://devdocs.prestashop.com/1.7/development/internationalization/activate-a-language-in-prestashop/</link>
+      <title>Release a native PrestaShop module</title>
+      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/release-a-native-ps-module/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/activate-a-language-in-prestashop/</guid>
-      <description>Activate a language in PrestaShop Most languages are available in Crowdin for translation, but not all are available in PrestaShop (International &amp;gt; Translations &amp;gt; Add a language). Indeed, because of a low completion level on Crowdin, we do not send the translations to PrestaShop. However, it can be smart to add a language if its translators are very active and want to see the results of their Crowdin translations quickly in their own shop.</description>
+      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/release-a-native-ps-module/</guid>
+      <description>Release a new version of a native PrestaShop module Some modules are embedded within PrestaShop ZIP archives and loaded through Composer package manager. They consequently are listed in the composer.json of the Core project.
+This is what we call &amp;ldquo;native PrestaShop modules&amp;rdquo;. The source code of these modules is hosted on GitHub.
+This page explains what is needed to release these modules.
+Requirements Mandatory requirements The module should be valid which means:</description>
     </item>
     
     <item>
@@ -1739,6 +1810,15 @@ Tabs registration In order to register new links, open your main module class.</
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/addresses/</guid>
       <description>Resources for Addresses Address    Name Format Required Max size Description     id_customer isNullOrUnsignedId ❌  Customer ID   id_manufacturer isNullOrUnsignedId ❌  Manufacturer ID   id_supplier isNullOrUnsignedId ❌  Supplier ID   id_warehouse isNullOrUnsignedId ❌  Warehouse ID   id_country isUnsignedId ✔️  Country ID   id_state isNullOrUnsignedId ❌  State ID   alias isGenericName ✔️ 32    company isGenericName ❌ 255    lastname isName ✔️ 255    firstname isName ✔️ 255    vat_number isGenericName ❌     address1 isAddress ✔️ 128    address2 isAddress ❌ 128    postcode isPostCode ❌ 12    city isCityName ✔️ 64    other isMessage ❌ 300    phone isPhoneNumber ❌ 32    phone_mobile isPhoneNumber ❌ 32    dni isDniLite ❌ 16    deleted isBool ❌     date_add isDate ❌     date_upd isDate ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Attachments</title>
+      <link>https://devdocs.prestashop.com/1.7/webservice/resources/attachments/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/webservice/resources/attachments/</guid>
+      <description>Resources for Attachments Attachment    Name Format Required Max size Description     file isGenericName ✔️ 40    file_name isGenericName ❌ 128    file_size isUnsignedId ❌     mime isCleanHtml ✔️ 128    name isGenericName ✔️ 32    description isCleanHtml ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -1853,7 +1933,7 @@ Updated dependencies The following dependencies have been updated in order to pr
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/combinations/</guid>
-      <description>Resources for Combinations Combination    Name Format Required Max size Description     id_product isUnsignedId ✔️  Product ID   location isGenericName ❌ 64    ean13 isEan13 ❌ 13    isbn isIsbn ❌ 32    upc isUpc ❌ 12    mpn isMpn ❌ 40    quantity isInt ❌ 10    reference  ❌ 64    supplier_reference  ❌ 64    wholesale_price isPrice ❌ 27    price isNegativePrice ❌ 20    ecotax isPrice ❌ 20    weight isFloat ❌     unit_price_impact isNegativePrice ❌ 20    minimal_quantity isUnsignedId ✔️     low_stock_threshold isInt ❌     low_stock_alert isBool ❌     default_on isBool ❌     available_date isDateFormat ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+      <description>Resources for Combinations Combination    Name Format Required Max size Description     id_product isUnsignedId ✔️  Product ID   location isString ❌ 255    ean13 isEan13 ❌ 13    isbn isIsbn ❌ 32    upc isUpc ❌ 12    mpn isMpn ❌ 40    quantity isInt ❌ 10    reference  ❌ 64    supplier_reference  ❌ 64    wholesale_price isNegativePrice ❌ 27    price isNegativePrice ❌ 20    ecotax isPrice ❌ 20    weight isFloat ❌     unit_price_impact isNegativePrice ❌ 20    minimal_quantity isUnsignedId ✔️     low_stock_threshold isInt ❌     low_stock_alert isBool ❌     default_on isBool ❌     available_date isDateFormat ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -1917,7 +1997,7 @@ Type options    Option Type Default value Description      choices array Array o
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/customer_messages/</guid>
-      <description>Resources for Customer messages Customer_message    Name Format Required Max size Description     id_employee isUnsignedId ❌  Employee ID   id_customer_thread  ❌  Customer Thread ID   ip_address isIp2Long ❌ 15    message isCleanHtml ✔️ 16777216    file_name  ❌     user_agent  ❌     private  ❌     date_add isDate ❌     date_upd isDate ❌     read isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+      <description>Resources for Customer messages Customer_message    Name Format Required Max size Description     id_employee isUnsignedId ❌  Employee ID   id_customer_thread  ❌  Customer Thread ID   ip_address isIp2Long ❌ 15    message isCleanHtml ✔️ 16777216    file_name  ❌     user_agent  ❌     private isBool ❌     date_add isDate ❌     date_upd isDate ❌     read isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -1935,7 +2015,7 @@ Type options    Option Type Default value Description      choices array Array o
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/customers/</guid>
-      <description>Resources for Customers Customer    Name Format Required Writable Max size Description     id_default_group  ❌ ✔️  Default group ID   id_lang isUnsignedId ❌ ✔️  Lang ID   newsletter_date_add  ❌ ✔️     ip_registration_newsletter  ❌ ✔️     last_passwd_gen  ❌ ❌     secure_key isMd5 ❌ ❌     deleted isBool ❌ ✔️     passwd isPasswd ✔️ ✔️ 255    lastname isCustomerName ✔️ ✔️ 255    firstname isCustomerName ✔️ ✔️ 255    email isEmail ✔️ ✔️ 255    id_gender isUnsignedId ❌ ✔️  Gender ID   birthday isBirthDate ❌ ✔️     newsletter isBool ❌ ✔️     optin isBool ❌ ✔️     website isUrl ❌ ✔️     company isGenericName ❌ ✔️     siret isGenericName ❌ ✔️     ape isApe ❌ ✔️     outstanding_allow_amount isFloat ❌ ✔️     show_public_prices isBool ❌ ✔️     id_risk isUnsignedInt ❌ ✔️  Risk ID   max_payment_days isUnsignedInt ❌ ✔️     active isBool ❌ ✔️     note isCleanHtml ❌ ✔️ 65000    is_guest isBool ❌ ✔️     id_shop isUnsignedId ❌ ✔️  Shop ID   id_shop_group isUnsignedId ❌ ✔️  Shop group ID   date_add isDate ❌ ✔️     date_upd isDate ❌ ✔️     reset_password_token isSha1 ❌ ✔️ 40    reset_password_validity isDateOrNull ❌ ✔️     associations  ❌ ✔️      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+      <description>Resources for Customers Customer    Name Format Required Writable Max size Description     id_default_group  ❌ ✔️  Default group ID   id_lang isUnsignedId ❌ ✔️  Lang ID   newsletter_date_add  ❌ ✔️     ip_registration_newsletter  ❌ ✔️     last_passwd_gen  ❌ ❌     secure_key isMd5 ❌ ❌     deleted isBool ❌ ✔️     passwd isPasswd ✔️ ✔️ 255    lastname isCustomerName ✔️ ✔️ 255    firstname isCustomerName ✔️ ✔️ 255    email isEmail ✔️ ✔️ 255    id_gender isUnsignedId ❌ ✔️  Gender ID   birthday isBirthDate ❌ ✔️     newsletter isBool ❌ ✔️     optin isBool ❌ ✔️     website isUrl ❌ ✔️     company isGenericName ❌ ✔️     siret isGenericName ❌ ✔️     ape isApe ❌ ✔️     outstanding_allow_amount isFloat ❌ ✔️     show_public_prices isBool ❌ ✔️     id_risk isUnsignedInt ❌ ✔️  Risk ID   max_payment_days isUnsignedInt ❌ ✔️     active isBool ❌ ✔️     note  ❌ ✔️ 65000    is_guest isBool ❌ ✔️     id_shop isUnsignedId ❌ ✔️  Shop ID   id_shop_group isUnsignedId ❌ ✔️  Shop group ID   date_add isDate ❌ ✔️     date_upd isDate ❌ ✔️     reset_password_token isSha1 ❌ ✔️ 40    reset_password_validity isDateOrNull ❌ ✔️     associations  ❌ ✔️      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -2069,17 +2149,6 @@ if (&amp;#39;AdminOrders&amp;#39; === Tools::getValue(&amp;#39;controller&amp;#3
     </item>
     
     <item>
-      <title>How to become a maintainer</title>
-      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/how-to-become-a-maintainer/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/how-to-become-a-maintainer/</guid>
-      <description>How to become a maintainer In the PrestaShop project, maintainers are contributors with merge rights.
-The maintainer status is a position of great power, but it also carries great responsibility. As gatekeepers to the project&amp;rsquo;s code, maintainers are ultimately responsible for every contribution that is included in the project.
-Requirements to become a maintainer  Active participation in the project  Display a record of several accepted, quality Pull Requests having received little or no objections from maintainers.</description>
-    </item>
-    
-    <item>
       <title>I need help</title>
       <link>https://devdocs.prestashop.com/1.7/faq/i-need-help/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2091,12 +2160,32 @@ The very best place to start looking for an answer is:
     </item>
     
     <item>
+      <title>Image FAQ</title>
+      <link>https://devdocs.prestashop.com/1.7/faq/image/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/faq/image/</guid>
+      <description>Image FAQ Q: Why can I not use more than 9 999 999 images?
+A: The limitation of the .htaccess file prevents the use of more than 9 999 999 images because there is a limit of 9 back references ($1, $2, $3,&amp;hellip; $9) in mod_rewrite. The $10 $11 etc back references are being interpreted as just $1.
+You can exceed this limitation by adding the needed rules in your .</description>
+    </item>
+    
+    <item>
       <title>Image types</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/image_types/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/image_types/</guid>
       <description>Resources for Image types Image_type    Name Format Required Max size Description     name isImageTypeName ✔️ 64    width isImageSize ✔️     height isImageSize ✔️     categories isBool ❌     products isBool ❌     manufacturers isBool ❌     suppliers isBool ❌     stores isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Images</title>
+      <link>https://devdocs.prestashop.com/1.7/webservice/resources/images/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/webservice/resources/images/</guid>
+      <description>Resources for Images Image_types    Name Format Required Description     general  ❌    products  ❌    categories  ❌    manufacturers  ❌    suppliers  ❌    stores  ❌    customizations  ❌     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;image_types&amp;gt; &amp;lt;general xlink:href=&amp;#34;http://ps-develop.localhost/api/images/general&amp;#34; get=&amp;#34;true&amp;#34; put=&amp;#34;false&amp;#34; post=&amp;#34;false&amp;#34; delete=&amp;#34;false&amp;#34; head=&amp;#34;true&amp;#34; upload_allowed_mimetypes=&amp;#34;image/gif, image/jpg, image/jpeg, image/pjpeg, image/png, image/x-png&amp;#34;/&amp;gt; &amp;lt;products xlink:href=&amp;#34;http://ps-develop.</description>
     </item>
     
     <item>
@@ -2159,6 +2248,17 @@ Execution flow Legacy controllers work best when a Controller performs a single 
       <description>License &amp;amp; license compatibility In order to protect PrestaShop users from patent trolls, it&amp;rsquo;s important to make sure that all content included and distributed with PrestaShop is covered under homogeneous license terms.
 The PrestaShop Core software is released under the OSL 3.0 license. Therefore, all original work included in PrestaShop itself must be released under that license as well.
 PrestaShop&amp;rsquo;s Native Modules and the Classic theme are released under the AFL 3.</description>
+    </item>
+    
+    <item>
+      <title>Localization packs</title>
+      <link>https://devdocs.prestashop.com/1.7/development/internationalization/localization-packs/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/localization-packs/</guid>
+      <description>Localization packs Wordings in the software are exported into Crowdin, a translation platform. This allows contributors to translate these into all supported languages.
+Each night, a cron job fetches translations from Crowdin, updates the PrestaShop/TranslationFiles repository with new updates, and deploys translations to domain i18n.prestashop.com.
+i18n.prestashop.com is a domain hosted by PrestaShop company to store all supported Languages Localization Packages. This is the domain where localization packs are downloaded when you use the &amp;ldquo;Download a Language Pack&amp;rdquo; feature in Back Office.</description>
     </item>
     
     <item>
@@ -2386,7 +2486,7 @@ If you&amp;rsquo;ve done no benchmark beforehand, there is no way to ensure you 
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/orders/</guid>
-      <description>Resources for Orders Order    Name Format Required Not filterable Description     id_address_delivery isUnsignedId ✔️  Delivery address ID   id_address_invoice isUnsignedId ✔️  Invoice address ID   id_cart isUnsignedId ✔️  Cart ID   id_currency isUnsignedId ✔️  Currency ID   id_lang isUnsignedId ✔️  Lang ID   id_customer isUnsignedId ✔️  Customer ID   id_carrier isUnsignedId ✔️  Carrier ID   current_state isUnsignedId ❌     module isModuleName ✔️     invoice_number  ❌     invoice_date  ❌     delivery_number  ❌     delivery_date  ❌     valid  ❌     date_add isDate ❌     date_upd isDate ❌     shipping_number isTrackingNumber ❌ true    id_shop_group isUnsignedId ❌  Shop group ID   id_shop isUnsignedId ❌  Shop ID   secure_key isMd5 ❌     payment isGenericName ✔️     recyclable isBool ❌     gift isBool ❌     gift_message isMessage ❌     mobile_theme isBool ❌     total_discounts isPrice ❌     total_discounts_tax_incl isPrice ❌     total_discounts_tax_excl isPrice ❌     total_paid isPrice ✔️     total_paid_tax_incl isPrice ❌     total_paid_tax_excl isPrice ❌     total_paid_real isPrice ✔️     total_products isPrice ✔️     total_products_wt isPrice ✔️     total_shipping isPrice ❌     total_shipping_tax_incl isPrice ❌     total_shipping_tax_excl isPrice ❌     carrier_tax_rate isFloat ❌     total_wrapping isPrice ❌     total_wrapping_tax_incl isPrice ❌     total_wrapping_tax_excl isPrice ❌     round_mode isUnsignedId ❌     round_type isUnsignedId ❌     conversion_rate isFloat ✔️     reference  ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+      <description>Resources for Orders Order    Name Format Required Not filterable Description     id_address_delivery isUnsignedId ✔️  Delivery address ID   id_address_invoice isUnsignedId ✔️  Invoice address ID   id_cart isUnsignedId ✔️  Cart ID   id_currency isUnsignedId ✔️  Currency ID   id_lang isUnsignedId ✔️  Lang ID   id_customer isUnsignedId ✔️  Customer ID   id_carrier isUnsignedId ✔️  Carrier ID   current_state isUnsignedId ❌     module isModuleName ✔️     invoice_number  ❌     invoice_date  ❌     delivery_number  ❌     delivery_date  ❌     valid  ❌     date_add isDate ❌     date_upd isDate ❌     shipping_number isTrackingNumber ❌ true    note isCleanHtml ❌     id_shop_group isUnsignedId ❌  Shop group ID   id_shop isUnsignedId ❌  Shop ID   secure_key isMd5 ❌     payment isGenericName ✔️     recyclable isBool ❌     gift isBool ❌     gift_message isMessage ❌     mobile_theme isBool ❌     total_discounts isPrice ❌     total_discounts_tax_incl isPrice ❌     total_discounts_tax_excl isPrice ❌     total_paid isPrice ✔️     total_paid_tax_incl isPrice ❌     total_paid_tax_excl isPrice ❌     total_paid_real isPrice ✔️     total_products isPrice ✔️     total_products_wt isPrice ✔️     total_shipping isPrice ❌     total_shipping_tax_incl isPrice ❌     total_shipping_tax_excl isPrice ❌     carrier_tax_rate isFloat ❌     total_wrapping isPrice ❌     total_wrapping_tax_incl isPrice ❌     total_wrapping_tax_excl isPrice ❌     round_mode isUnsignedId ❌     round_type isUnsignedId ❌     conversion_rate isFloat ✔️     reference  ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -2574,6 +2674,18 @@ That permits to list all classes, with their types (Command or Query) and their 
     </item>
     
     <item>
+      <title>Pricing FAQ</title>
+      <link>https://devdocs.prestashop.com/1.7/faq/pricing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/faq/pricing/</guid>
+      <description>Pricing FAQ  Refresh exchange rates  Refresh exchange rates Q: How can I make sure my currency exchange rates are regularly updated?
+A: In PrestaShop, all currencies is associated with the exchange rate for Euro.
+These exchange rates are updated every day by authorities in charge of these currencies.
+The PrestaShop company gathers these rates and expose them through API endpoint https://api.prestashop.com/xml/currencies.xml (URL available in the code through constant _PS_CURRENCY_FEED_URL_).</description>
+    </item>
+    
+    <item>
       <title>Processes</title>
       <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/processes/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2654,18 +2766,7 @@ A: By default, when a product is displayed in a list its cover image is used, it
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/products/</guid>
-      <description>Resources for Products Product    Name Format Required Writable Max size Not filterable Description     id_manufacturer isUnsignedId ❌ ✔️   Manufacturer ID   id_supplier isUnsignedId ❌ ✔️   Supplier ID   id_category_default isUnsignedId ❌ ✔️      new  ❌ ✔️      cache_default_attribute  ❌ ✔️      id_default_image  ❌ ✔️  true    id_default_combination  ❌ ✔️  true    id_tax_rules_group isUnsignedId ❌ ✔️   Tax rules group ID   position_in_category  ❌ ✔️  true    manufacturer_name  ❌ ❌  true    quantity  ❌ ❌  true    type  ❌ ✔️  true    id_shop_default isUnsignedId ❌ ✔️   Default shop ID   reference isReference ❌ ✔️ 64     supplier_reference isReference ❌ ✔️ 64     location isReference ❌ ✔️ 64     width isUnsignedFloat ❌ ✔️      height isUnsignedFloat ❌ ✔️      depth isUnsignedFloat ❌ ✔️      weight isUnsignedFloat ❌ ✔️      quantity_discount isBool ❌ ✔️      ean13 isEan13 ❌ ✔️ 13     isbn isIsbn ❌ ✔️ 32     upc isUpc ❌ ✔️ 12     mpn isMpn ❌ ✔️ 40     cache_is_pack isBool ❌ ✔️      cache_has_attachments isBool ❌ ✔️      is_virtual isBool ❌ ✔️      state isUnsignedId ❌ ✔️      additional_delivery_times isUnsignedId ❌ ✔️      delivery_in_stock isGenericName ❌ ✔️ 255     delivery_out_stock isGenericName ❌ ✔️ 255     on_sale isBool ❌ ✔️      online_only isBool ❌ ✔️      ecotax isPrice ❌ ✔️      minimal_quantity isUnsignedInt ❌ ✔️      low_stock_threshold isInt ❌ ✔️      low_stock_alert isBool ❌ ✔️      price isPrice ✔️ ✔️      wholesale_price isPrice ❌ ✔️      unity isString ❌ ✔️      unit_price_ratio  ❌ ✔️      additional_shipping_cost isPrice ❌ ✔️      customizable isUnsignedInt ❌ ✔️      text_fields isUnsignedInt ❌ ✔️      uploadable_files isUnsignedInt ❌ ✔️      active isBool ❌ ✔️      redirect_type isString ❌ ✔️      id_type_redirected isUnsignedId ❌ ✔️      available_for_order isBool ❌ ✔️      available_date isDateFormat ❌ ✔️      show_condition isBool ❌ ✔️      condition isGenericName ❌ ✔️      show_price isBool ❌ ✔️      indexed isBool ❌ ✔️      visibility isProductVisibility ❌ ✔️      advanced_stock_management isBool ❌ ✔️      date_add isDate ❌ ✔️      date_upd isDate ❌ ✔️      pack_stock_type isUnsignedInt ❌ ✔️      meta_description isGenericName ❌ ✔️ 512     meta_keywords isGenericName ❌ ✔️ 255     meta_title isGenericName ❌ ✔️ 255     link_rewrite isLinkRewrite ❌ ✔️ 128     name isCatalogName ❌ ✔️ 128     description isCleanHtml ❌ ✔️      description_short isCleanHtml ❌ ✔️      available_now isGenericName ❌ ✔️ 255     available_later IsGenericName ❌ ✔️ 255     associations  ❌ ✔️       Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
-    </item>
-    
-    <item>
-      <title>Reviewing Pull Requests</title>
-      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/reviewing-pull-requests/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/reviewing-pull-requests/</guid>
-      <description>Reviewing Pull Requests The code review process is generally regarded as a good practice and is adopted by hundreds of software projects around the world.
-It provides lot of benefits:
- it helps spotting errors in the code, because we all make mistakes and it can be hard to find one&amp;rsquo;s own mistakes. it helps improving code quality not only by ensuring it&amp;rsquo;s readable and understandable, but also by pinpointing design, performance or security issues that may have been unintentionally introduced by the author.</description>
+      <description>Resources for Products Product    Name Format Required Writable Max size Not filterable Description     id_manufacturer isUnsignedId ❌ ✔️   Manufacturer ID   id_supplier isUnsignedId ❌ ✔️   Supplier ID   id_category_default isUnsignedId ❌ ✔️      new  ❌ ✔️      cache_default_attribute  ❌ ✔️      id_default_image  ❌ ✔️  true    id_default_combination  ❌ ✔️  true    id_tax_rules_group isUnsignedId ❌ ✔️   Tax rules group ID   position_in_category  ❌ ✔️  true    manufacturer_name  ❌ ❌  true    quantity  ❌ ❌  true    type  ❌ ✔️  true    id_shop_default isUnsignedId ❌ ✔️   Default shop ID   reference isReference ❌ ✔️ 64     supplier_reference isReference ❌ ✔️ 64     location isString ❌ ✔️ 255     width isUnsignedFloat ❌ ✔️      height isUnsignedFloat ❌ ✔️      depth isUnsignedFloat ❌ ✔️      weight isUnsignedFloat ❌ ✔️      quantity_discount isBool ❌ ✔️      ean13 isEan13 ❌ ✔️ 13     isbn isIsbn ❌ ✔️ 32     upc isUpc ❌ ✔️ 12     mpn isMpn ❌ ✔️ 40     cache_is_pack isBool ❌ ✔️      cache_has_attachments isBool ❌ ✔️      is_virtual isBool ❌ ✔️      state isUnsignedId ❌ ✔️      additional_delivery_times isUnsignedId ❌ ✔️      delivery_in_stock isGenericName ❌ ✔️ 255     delivery_out_stock isGenericName ❌ ✔️ 255     on_sale isBool ❌ ✔️      online_only isBool ❌ ✔️      ecotax isPrice ❌ ✔️      minimal_quantity isUnsignedInt ❌ ✔️      low_stock_threshold isInt ❌ ✔️      low_stock_alert isBool ❌ ✔️      price isPrice ✔️ ✔️      wholesale_price isPrice ❌ ✔️      unity isString ❌ ✔️      unit_price_ratio  ❌ ✔️      additional_shipping_cost isPrice ❌ ✔️      customizable isUnsignedInt ❌ ✔️      text_fields isUnsignedInt ❌ ✔️      uploadable_files isUnsignedInt ❌ ✔️      active isBool ❌ ✔️      redirect_type isString ❌ ✔️      id_type_redirected isUnsignedId ❌ ✔️      available_for_order isBool ❌ ✔️      available_date isDateFormat ❌ ✔️      show_condition isBool ❌ ✔️      condition isGenericName ❌ ✔️      show_price isBool ❌ ✔️      indexed isBool ❌ ✔️      visibility isProductVisibility ❌ ✔️      advanced_stock_management isBool ❌ ✔️      date_add isDate ❌ ✔️      date_upd isDate ❌ ✔️      pack_stock_type isUnsignedInt ❌ ✔️      meta_description isGenericName ❌ ✔️ 512     meta_keywords isGenericName ❌ ✔️ 255     meta_title isGenericName ❌ ✔️ 255     link_rewrite isLinkRewrite ❌ ✔️ 128     name isCatalogName ❌ ✔️ 128     description isCleanHtml ❌ ✔️      description_short isCleanHtml ❌ ✔️      available_now isGenericName ❌ ✔️ 255     available_later IsGenericName ❌ ✔️ 255     associations  ❌ ✔️       Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -2688,6 +2789,15 @@ Back Office support The Back Office uses the same &amp;ldquo;theme-flipping&amp;
       <description>RTL support PrestaShop supports RTL (Right-to-left) themes natively.
 RTL stylesheets There are two ways of customizing your theme for RTL: either by adding an override file that is only loaded for RTL languages, or by using completely different version of the theme&amp;rsquo;s stylesheets.
 CSS override file PrestaShop will try to load a css file named rtl.css after your theme&amp;rsquo;s ones when displayed in an RTL language. You can use this file to place any style override you need for RTL.</description>
+    </item>
+    
+    <item>
+      <title>Search</title>
+      <link>https://devdocs.prestashop.com/1.7/webservice/resources/search/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/webservice/resources/search/</guid>
+      <description>Resources for Search Errors    Name Format Required Description     error  ❌     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;errors&amp;gt; &amp;lt;error&amp;gt; &amp;lt;code&amp;gt;&amp;lt;![CDATA[100]]&amp;gt;&amp;lt;/code&amp;gt; &amp;lt;message&amp;gt;&amp;lt;![CDATA[You have to set both the &amp;#39;language&amp;#39; and &amp;#39;query&amp;#39; parameters to get a result]]&amp;gt;&amp;lt;/message&amp;gt; &amp;lt;/error&amp;gt; &amp;lt;/errors&amp;gt; &amp;lt;/prestashop&amp;gt; </description>
     </item>
     
     <item>
@@ -2718,7 +2828,7 @@ Carrier details Information related to a shipping (= delivery method) may be fou
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/shop_groups/</guid>
-      <description>Resources for Shop groups Shop_group    Name Format Required Max size Description     name isGenericName ✔️ 64    share_customer isBool ❌     share_order isBool ❌     share_stock isBool ❌     active isBool ❌     deleted isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;shop_group&amp;gt; &amp;lt;id&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/id&amp;gt; &amp;lt;name&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/name&amp;gt; &amp;lt;share_customer&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/share_customer&amp;gt; &amp;lt;share_order&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/share_order&amp;gt; &amp;lt;share_stock&amp;gt;&amp;lt;!</description>
+      <description>Resources for Shop groups Shop_group    Name Format Required Max size Description     name isGenericName ✔️ 64    color isColor ❌     share_customer isBool ❌     share_order isBool ❌     share_stock isBool ❌     active isBool ❌     deleted isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -2791,7 +2901,7 @@ Type options    Option Type Default Description     multiple bool true Whether m
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/stock_availables/</guid>
-      <description>Resources for Stock availables Stock_available    Name Format Required Max size Description     id_product isUnsignedId ✔️  Product ID   id_product_attribute isUnsignedId ✔️  Product attribute ID   id_shop isUnsignedId ❌  Shop ID   id_shop_group isUnsignedId ❌  Shop group ID   quantity isInt ✔️     depends_on_stock isBool ✔️     out_of_stock isInt ✔️     location isString ❌ 255     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+      <description>Resources for Stock availables Stock_available    Name Format Required Max size Description     id_product isUnsignedId ✔️  Product ID   id_product_attribute isUnsignedId ✔️  Product attribute ID   id_shop isUnsignedId ❌  Shop ID   id_shop_group isUnsignedId ❌  Shop group ID   quantity isInt ✔️ 10    depends_on_stock isBool ✔️     out_of_stock isInt ✔️     location isString ❌ 255     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
     </item>
     
     <item>
@@ -2828,18 +2938,6 @@ Type options    Option Type Default Description     multiple bool true Whether m
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/stores/</guid>
       <description>Resources for Stores Store    Name Format Required Max size Description     id_country isUnsignedId ✔️  Country ID   id_state isNullOrUnsignedId ❌  State ID   hours isJson ❌ 65000    postcode  ❌ 12    city isCityName ✔️ 64    latitude isCoordinate ❌ 13    longitude isCoordinate ❌ 13    phone isPhoneNumber ❌ 16    fax isPhoneNumber ❌ 16    email isEmail ❌ 255    active isBool ✔️     date_add isDate ❌     date_upd isDate ❌     name isGenericName ✔️ 255    address1 isAddress ✔️ 255    address2 isAddress ❌ 255    note isCleanHtml ❌ 65000     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
-    </item>
-    
-    <item>
-      <title>Summary of how GitHub Issues and Pull Requests are processed</title>
-      <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/summary-github-lifecycle/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/maintainers-guide/summary-github-lifecycle/</guid>
-      <description>Summary of how GitHub Issues and Pull Requests are processed GitHub is the main tool used by maintainers to manage the PrestaShop project.
-This page quickly describes how Issues and Pull Requests are processed on GitHub.
-The teams On GitHub, there are mainly three teams working together on the project.
- Product Team: this team takes care of the product vision of the software. It has Product Managers, UX Designers and Wording Managers.</description>
     </item>
     
     <item>
@@ -3112,7 +3210,8 @@ Example title   </description>
       <guid>https://devdocs.prestashop.com/1.7/development/components/form/types-reference/yes-and-no-choice/</guid>
       <description>YesAndNoChoiceType The YesAndNoChoiceType represents select input with options Yes and No.
 Type options    Option Type Default Description     choices array array By default Yes/No choices are defined   required boolean false Whether field is required or not    Required Javascript components None.
-Preview example   YesAndNoChoiceType rendered in form   </description>
+Code example Add YesAndNoChoiceType to your form.
+&amp;lt;?php use Symfony\Component\Form\AbstractType; use PrestaShopBundle\Form\Admin\Type\YesAndNoChoiceType; class SomeType extends AbstractType { public function buildForm(FormBuilderInterface $builder, array $options) { $builder-&amp;gt;add(&amp;#39;yesandnochoicetype&amp;#39;, YesAndNoChoiceType::class, [ &amp;#39;choices&amp;#39; =&amp;gt; [ &amp;#39;Yes&amp;#39; =&amp;gt; true, &amp;#39;No&amp;#39; =&amp;gt; false, ], ]); } } Preview example   YesAndNoChoiceType rendered in form   </description>
     </item>
     
     <item>

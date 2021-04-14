@@ -18,6 +18,17 @@ The very best place to start looking for an answer is:
     </item>
     
     <item>
+      <title>Image FAQ</title>
+      <link>https://devdocs.prestashop.com/1.7/faq/image/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/faq/image/</guid>
+      <description>Image FAQ Q: Why can I not use more than 9 999 999 images?
+A: The limitation of the .htaccess file prevents the use of more than 9 999 999 images because there is a limit of 9 back references ($1, $2, $3,&amp;hellip; $9) in mod_rewrite. The $10 $11 etc back references are being interpreted as just $1.
+You can exceed this limitation by adding the needed rules in your .</description>
+    </item>
+    
+    <item>
       <title>Open Source Project FAQ</title>
       <link>https://devdocs.prestashop.com/1.7/faq/open-source-project/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -25,6 +36,18 @@ The very best place to start looking for an answer is:
       <guid>https://devdocs.prestashop.com/1.7/faq/open-source-project/</guid>
       <description>Open Source Project FAQ This section covers frequently asked questions about the Open Source Project.
 Why is issue X still not fixed after so long? Not having an issue fixed immediately (or in a fixed timeframe) does not mean that it won&amp;rsquo;t be fixed, or that maintainers don&amp;rsquo;t care. It doesn&amp;rsquo;t mean that the issue is NOT important either. It just means that other issues have been considered, for whatever reason, more important, so they were (or are being) tackled first.</description>
+    </item>
+    
+    <item>
+      <title>Pricing FAQ</title>
+      <link>https://devdocs.prestashop.com/1.7/faq/pricing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/faq/pricing/</guid>
+      <description>Pricing FAQ  Refresh exchange rates  Refresh exchange rates Q: How can I make sure my currency exchange rates are regularly updated?
+A: In PrestaShop, all currencies is associated with the exchange rate for Euro.
+These exchange rates are updated every day by authorities in charge of these currencies.
+The PrestaShop company gathers these rates and expose them through API endpoint https://api.prestashop.com/xml/currencies.xml (URL available in the code through constant _PS_CURRENCY_FEED_URL_).</description>
     </item>
     
     <item>
