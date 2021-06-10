@@ -153,17 +153,7 @@ Any PrestaShop module, once installed on an online shop, can interact with one o
       <description>How testing works in PrestaShop  PrestaShop is a complex software and uses automated testing to ensure that the new additions to the codebase do not break existing behaviors.
 Automated tests are located in tests and tests-legacy folders.
 What kind of tests do PrestaShop use? In the tests folder, you will find:
- Unit tests Integration tests Web acceptance tests  Unit tests Unit tests are powered by PHPUnit. They test one and only one php class, mocking/stubbing any dependencies that class has.</description>
-    </item>
-    
-    <item>
-      <title>Minor release lifecycle</title>
-      <link>https://devdocs.prestashop.com/1.7/project/release/patch-release-lifecycle/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/release/patch-release-lifecycle/</guid>
-      <description>Minor release lifecycle Kanban and scope Each minor version is defined by a feature scope, that is, a number of GitHub issues that we put in a version Kanban. How these issues are picked or sorted is the responsibility of the Product Team, who spends a lot of time gathering feedback from the PrestaShop community to make sure the next minor version addresses the most important needs.
-For example PrestaShop 1.</description>
+ Unit tests Integration tests User interface tests  Unit tests Unit tests are powered by PHPUnit. They test one and only one php class, mocking/stubbing any dependencies that class has.</description>
     </item>
     
     <item>
@@ -184,6 +174,17 @@ Even though using autoload block in composer.json helps us to autoload classes f
       <guid>https://devdocs.prestashop.com/1.7/modules/creation/module-translation/new-system/</guid>
       <description>New module translation system  The new module translation system is based on the new system introduced in PrestaShop 1.7 for the Core and Native modules. It aims to harmonize translation systems throughout PrestaShop while providing backwards compatibility.
 This feature is only available for PrestaShop 1.7.6 and later. If you need to support older versions, see the Classic translation system. Vocabulary  Wording – A string that you may want to translate.</description>
+    </item>
+    
+    <item>
+      <title>Patch release lifecycle</title>
+      <link>https://devdocs.prestashop.com/1.7/project/release/patch-release-lifecycle/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/project/release/patch-release-lifecycle/</guid>
+      <description>Patch release lifecycle Patch releases are &amp;ldquo;maintainance&amp;rdquo; releases: they provide bug fixes and security patches, but do not provide enhancements or new features. They are part of a necessary maintenance process.
+Scope of maintainance When a minor version is released, such as PrestaShop 1.7.7.0, the related branch becomes the latest and maintained branch. This means that, when PrestaShop 1.7.7.0 is out:
+ There will be no more PrestaShop 1.7.6 patch releases, for either bug or security issues There might be, if necessary, patch releases for PrestaShop 1.</description>
     </item>
     
     <item>
@@ -245,10 +246,10 @@ Here are two good reasons to try and convince you to start writing documentation
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/modules/creation/module-translation/classic-system/</guid>
-      <description>Classic module translation system The classic translation system is a heritage from previous versions of PrestaShop and provides retrocompatibility with PrestaShop 1.6. If you plan on supporting only versions 1.7.6 and up, consider using the New translation system.
-Native modules work differently
-In PrestaShop 1.7, native modules (the ones bundled with PrestaShop) use a different system. Read more about it here: Native module translation.
- Modern (symfony-based) modules can only be translated using the New translation system.</description>
+      <description>Classic module translation system The classic translation system is a heritage from previous versions of PrestaShop and provides retrocompatibility with PrestaShop 1.6.
+Do you need this?
+ If you plan on supporting only versions 1.7.6 and up, consider using the New translation system. Modern (symfony-based) modules and native modules only support the new system.   How it works This system works in two steps.
+1. Translation functions are used to display your module&amp;rsquo;s wordings in another language PrestaShop provides functions that allow PHP files and Smarty templates to display translated wordings.</description>
     </item>
     
     <item>
@@ -268,6 +269,18 @@ In PrestaShop 1.7, native modules (the ones bundled with PrestaShop) use a diffe
       <guid>https://devdocs.prestashop.com/1.7/development/database/dbquery/</guid>
       <description>The DBQuery class The DBQuery class is a query builder which helps you create SQL queries. For instance:
 &amp;lt;?php $sql = new DbQuery(); $sql-&amp;gt;select(&amp;#39;*&amp;#39;); $sql-&amp;gt;from(&amp;#39;cms&amp;#39;, &amp;#39;c&amp;#39;); $sql-&amp;gt;innerJoin(&amp;#39;cms_lang&amp;#39;, &amp;#39;l&amp;#39;, &amp;#39;c.id_cms = l.id_cms AND l.id_lang = &amp;#39;.(int)$id_lang); $sql-&amp;gt;where(&amp;#39;c.active = 1&amp;#39;); $sql-&amp;gt;orderBy(&amp;#39;position&amp;#39;); return Db::getInstance()-&amp;gt;executeS($sql); Main methods  __toString() Generate and get the query. build() Generate and get the query (return a string). from(string $table, mixed $alias = null) Set table for FROM clause. groupBy(string $fields) Add a GROUP BY restriction.</description>
+    </item>
+    
+    <item>
+      <title>FAQ about Vue.js</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/concepts/templating/vuejs/faq/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/concepts/templating/vuejs/faq/</guid>
+      <description>How to send data from PHP to Vue.js? Use the method Media::addJsDef([]) to make your data available in the window context. If other modules can be present on the same, prefix your names with the module name to avoid name collision.
+This is a convenient way to send the links Vue.js could call, generated by the router.
+Example:
+Media::addJsDef([ &amp;#39;myVueJsModuleRouteToSomeAction&amp;#39; =&amp;gt; $this-&amp;gt;context-&amp;gt;link-&amp;gt;getAdminLink( &amp;#39;AdminAjaxMyVueJsModule&amp;#39;, true, [], [ &amp;#39;action&amp;#39; =&amp;gt; &amp;#39;RouteToSomeAction&amp;#39;, &amp;#39;ajax&amp;#39; =&amp;gt; 1, ] ), ]); How to send data from Symfony controller to Vue.</description>
     </item>
     
     <item>
@@ -311,7 +324,7 @@ Benchmark with Siege tool Benchmark methodology In order to benchmark the perfor
       <guid>https://devdocs.prestashop.com/1.7/contribute/contribution-process/how-pull-requests-are-processed/</guid>
       <description>How Pull Requests are processed All submitted pull requests go through a thorough process which aims to provide a stable, consistent and reliable software that we all know under the name PrestaShop. Here is this process in details.
 Automatic tasks when you open a Pull Request When you submit a new Pull Request to the project repository, some automatic checks are triggered.
-Continuous Integration Four automatic code checker tools are active on the project.</description>
+Continuous Integration The project relies on GitHub Action to perform multiple checks against submitted Pull Requests.</description>
     </item>
     
     <item>
@@ -391,14 +404,13 @@ As we saw in the previous code sample, we need the get() method to retrieve an X
     </item>
     
     <item>
-      <title>Patch release lifecycle</title>
+      <title>Minor release lifecycle</title>
       <link>https://devdocs.prestashop.com/1.7/project/release/minor-release-lifecycle/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/project/release/minor-release-lifecycle/</guid>
-      <description>Patch release lifecycle Patch releases are &amp;ldquo;maintainance&amp;rdquo; releases: they provide bug fixes and security patches, but do not provide enhancements or new features. They are part of a necessary maintenance process.
-Scope of maintainance When a minor version is released, such as PrestaShop 1.7.7.0, the related branch becomes the latest and maintained branch. This means that, when PrestaShop 1.7.7.0 is out:
- There will be no more PrestaShop 1.7.6 patch releases, for either bug or security issues There might be, if necessary, patch releases for PrestaShop 1.</description>
+      <description>Minor release lifecycle Kanban and scope Each minor version is defined by a feature scope, that is, a number of GitHub issues that we put in a version Kanban. How these issues are picked or sorted is the responsibility of the Product Team, who spends a lot of time gathering feedback from the PrestaShop community to make sure the next minor version addresses the most important needs.
+For example PrestaShop 1.</description>
     </item>
     
     <item>
@@ -586,7 +598,7 @@ As we explained in a previous tutorial the webservice provides two resource sche
       <guid>https://devdocs.prestashop.com/1.7/development/database/structure/</guid>
       <description>Maintaining the database Database structure definition Global definition The database structure of PrestaShop can be found in install/data/db_structure.sql (1.7.3.x releases example).
 It is used one time, during the installation of PrestaShop. It contains the structure of almost all tables. If a table needs to be added or modified, this the file you should open.
-Table in DB but not in db_structure.sql With PrestaShop 1.7, some tables have been migrated to doctrine entities (i.</description>
+Table in DB but not in db_structure.sql With PrestaShop 1.7, some tables are now linked to Doctrine entities (i.</description>
     </item>
     
     <item>
@@ -671,9 +683,10 @@ Thinking about it, we could improve the current grid to highlight business-drive
       
       <guid>https://devdocs.prestashop.com/1.7/basics/introduction/</guid>
       <description>Fundamentals of PrestaShop Development PrestaShop was conceived so that third-party modules could easily build upon its foundations, making it an extremely customizable e-commerce software.
-PrestaShop’s customization is based on three possibilities:
- Themes, Modules, Overriding.  Themes are explored in full in the Designer Guide.
-Modules and the override system are explored in this Developer Guide, starting with the “Concepts” section below. You can learn more about each in the following chapters:</description>
+PrestaShop’s customization is based on four possibilities:
+ Themes, Modules, Hooks, Overriding.  Themes are explored in full in the Themes section.
+Modules, hooks and the override system are explored in this page and in the Modules section.
+By default, PrestaShop is provided with more than 100 modules, enabling you to launch your online business quickly and for free.</description>
     </item>
     
     <item>
@@ -852,6 +865,16 @@ Available options    Properties Type Expected value     field string required Th
     </item>
     
     <item>
+      <title>Domain services</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/domain-services/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/domain-services/</guid>
+      <description>Domain services As mentioned in CQRS principles, a Command is a representation of a single domain use case. To prevent Command Handlers from duplicating code and depending on each other, it is usually best to avoid implementing the actual logic in the Command Handler itself, and delegate it to Domain Services instead. These services are responsible for logic such as:
+ Persisting the entities (a.k.a ObjectModel in current prestashop architecture) data into database Validating the entities Performing various modifications of related data structures etc.</description>
+    </item>
+    
+    <item>
       <title>Getting Started</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/getting-started/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -954,7 +977,7 @@ You need a free GitHub account to collaborate. If you don&amp;rsquo;t have one y
       
       <guid>https://devdocs.prestashop.com/1.7/development/components/grid/columns-reference/html/</guid>
       <description>HtmlColumn Type  Displays raw data without any escaping. Can be used to display HTML in grid.
-Available options    Properties Type Expected value     field string required The record field name that the column displays.    Example usage &amp;lt;?php use PrestaShop\PrestaShop\Core\Grid\Column\Type\Common\HtmlColumn; use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection; $htmlColumn = new HtmlColumn(&amp;#39;description&amp;#39;); $htmlColumn-&amp;gt;setName(&amp;#39;Description&amp;#39;); $htmlColumn-&amp;gt;setOptions([ &amp;#39;field&amp;#39; =&amp;gt; &amp;#39;description&amp;#39;, ]); $columns = new ColumnCollection(); $columns-&amp;gt;add($htmlColumn); </description>
+Using this column could open you to XSS attacks, if you are using this column take steps to make sure that data displayed by this column is secure. If you are using form together with grid, safe way is to use FormattedTextareaType . Available options    Properties Type Expected value     field string required The record field name that the column displays.</description>
     </item>
     
     <item>
@@ -974,6 +997,17 @@ Available options    Properties Type Expected value     src_field string require
       
       <guid>https://devdocs.prestashop.com/1.7/development/architecture/introduction/</guid>
       <description>Learn how PrestaShop is structured: back-end, front-end, business stack, themes and modules</description>
+    </item>
+    
+    <item>
+      <title>Introduction to translation</title>
+      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/introduction/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/introduction/</guid>
+      <description>Introduction to translation At its core, translation consists in programmatically transforming a wording into its equivalent in a target language, using a translation dictionary. If the loaded dictionary is in Spanish, the output will be in Spanish.
+Vocabulary Before you begin working with translations, you should get familiarized with the following concepts:
+ Wording (or &amp;ldquo;message&amp;rdquo;) An abstraction of a phrase that will be translated to any given language. It&amp;rsquo;s usually written as plain English, in order to make it easier to understand.</description>
     </item>
     
     <item>
@@ -1097,12 +1131,14 @@ Available options    Properties Type Expected value     field string required Th
     </item>
     
     <item>
-      <title>Translation Domains</title>
-      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-domains/</link>
+      <title>Unit testing</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/testing/unit/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-domains/</guid>
-      <description>Translation Domains Sometimes wordings may seem vague when seen out of context. For example, &amp;ldquo;Delete&amp;rdquo;. Just like that, we can imagine what is it used for, but we don&amp;rsquo;t really have much information about it. What are we deleting? From a translator standpoint, this is very hard, because not only do we not know where it&amp;rsquo;s supposed to be used, but it could be used in several places, with different meanings.</description>
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/testing/unit/</guid>
+      <description>Unit testing Smoke testing A smoke test is a really simple and basic test that ensure the page will load with the right HTTP code. This won&amp;rsquo;t ensure the page will works as expected but if the test fails, this ensure the page is not functional.
+To add a new test, you need to add a new entry in the Data Provider of SurvivalTest class:
+&amp;lt;?php namespace LegacyTests\Integration\PrestaShopBundle\Controller\Admin; // ... /** * @group demo * * To execute these tests: use &amp;#34;.</description>
     </item>
     
     <item>
@@ -1127,7 +1163,7 @@ You can alter the rendering using the provided data or push the PDF Rendering to
     </item>
     
     <item>
-      <title>Installating a local environment</title>
+      <title>Installing a local environment</title>
       <link>https://devdocs.prestashop.com/1.7/basics/installation/localhost/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
@@ -1143,6 +1179,16 @@ You can alter the rendering using the provided data or push the PDF Rendering to
       <guid>https://devdocs.prestashop.com/1.7/development/components/grid/columns-reference/action/</guid>
       <description>ActionColumn Type  This column type allows adding actions to your Grid rows. The action targets the corresponding row. For more info about possible actions see Actions reference.
 Available options    Properties Type Expected value     actions array default: null List of actions assigned to each row.    Example usage &amp;lt;?php use PrestaShop\PrestaShop\Core\Grid\Column\Type\Common\ActionColumn; use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection; $actionColumn = new ActionColumn(&amp;#39;actions&amp;#39;); $actionColumn-&amp;gt;setName(&amp;#39;Actions&amp;#39;); $actionColumn-&amp;gt;setOptions([ &amp;#39;actions&amp;#39; =&amp;gt; [ -&amp;gt;add((new LinkRowAction(&amp;#39;delete&amp;#39;)) -&amp;gt;setIcon(&amp;#39;delete&amp;#39;) -&amp;gt;setOptions([ &amp;#39;route&amp;#39; =&amp;gt; &amp;#39;admin_custom_route&amp;#39;, &amp;#39;route_param_name&amp;#39; =&amp;gt; &amp;#39;mailId&amp;#39;, &amp;#39;route_param_field&amp;#39; =&amp;gt; &amp;#39;id_mail&amp;#39;, &amp;#39;confirm_message&amp;#39; =&amp;gt; &amp;#39;Delete selected item?</description>
+    </item>
+    
+    <item>
+      <title>Behat testing</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/testing/behat/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/testing/behat/</guid>
+      <description>Behat testing It is important that you get familiar with the Behats principles before reading further. You can find the official behat documentation here. A behaviour (behat) tests are a part of integration tests. They allow testing how multiple components are working together. In PrestaShop, behats are used to test the Application and Domain layer integration - basically all the CQRS commands and queries.
+Database During behat tests the actual database queries are executed, therefore before testing you need to run a command composer create-test-db to create a test database.</description>
     </item>
     
     <item>
@@ -1329,6 +1375,15 @@ In legacy code, hooks are dispatched using Hook::exec().</description>
     </item>
     
     <item>
+      <title>Translation Domains</title>
+      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-domains/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-domains/</guid>
+      <description>Translation Domains Sometimes wordings may seem vague when seen out of context. For example, &amp;ldquo;Delete&amp;rdquo;. Just like that, we can imagine what is it used for, but we don&amp;rsquo;t really have much information about it. What are we deleting? From a translator standpoint, this is very hard, because not only do we not know where it&amp;rsquo;s supposed to be used, but it could be used in several places, with different meanings.</description>
+    </item>
+    
+    <item>
       <title>Upgrade Module internal behavior</title>
       <link>https://devdocs.prestashop.com/1.7/development/upgrade-module/upgrade-module-internal-behavior/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1503,6 +1558,16 @@ In the /src folder you&amp;rsquo;ll find 3 main folders with different purposes:
     </item>
     
     <item>
+      <title>Using the Translator to translate wordings</title>
+      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/using-the-translator/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/using-the-translator/</guid>
+      <description>Using the Translator to translate wordings This section provides an quick reference on how to use the Translator. For more information, read Symfony&amp;rsquo;s documentation on Using the Translator. PHP files To translate wordings in PHP files, you first need an instance of the Translator service (explained below). Then, you can use the trans() method to translate your wording:
+&amp;lt;?php echo $translator-&amp;gt;trans(&amp;#39;This product is no longer available.&amp;#39;, [], &amp;#39;Shop.Notifications.Error&amp;#39;); The trans() method takes three arguments:</description>
+    </item>
+    
+    <item>
       <title>Writing Markdown</title>
       <link>https://devdocs.prestashop.com/1.7/contribute/documentation/how/writing-markdown/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1543,8 +1608,7 @@ How to contribute Contributors wishing to edit a module&amp;rsquo;s files should
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/controller-routing/</guid>
-      <description>Controller and Routing Modern/Symfony Controllers Read the Symfony documentation on Controllers and Routing. Every migrated page needs one or more Controllers: if you consider that a legacy Controller needs to be split into multiple controllers (for example: different URLs), it&amp;rsquo;s the right time to do it.
-New controllers should be placed in the src/PrestaShopBundle/Controller/Admin folder. Starting on 1.7.3, controllers are being progressively organized in sub-folders following the Back Office menu. For instance, if you are migrating a page located into &amp;ldquo;Advanced Parameters&amp;rdquo; section, put it into src/PrestaShop/Controller/Admin/Configure/AdvancedParameters.</description>
+      <description>Controller and Routing Before creating a new symfony controller please read and follow principles described in Symfony controllers &amp;amp; routing. Controllers are responsible for performing &amp;ldquo;Actions&amp;rdquo;. Actions are methods of Controllers which mapped to a route, and that return a Response. Migration tips  If you consider that a legacy Controller needs to be split into multiple controllers (for example: different URLs), it&amp;rsquo;s the right time to do it. Controllers are not available for override and can be regarded as internal classes, therefore we don&amp;rsquo;t consider changing Controller&amp;rsquo;s namespace as a backward-compatibility break.</description>
     </item>
     
     <item>
@@ -1601,6 +1665,16 @@ The same note as above, in order to have this module working you must have set i
 This section covers the listing pages, which includes: category, search result, products per brand, best seller list, new product list and so on.
 In order to reduce code duplication, the only necessary template is the file catalog/listing/product-list.tpl.
 Extending product-list template We already covered how PrestaShop chooses the right template to use so we know that the category template extends the product-list template.</description>
+    </item>
+    
+    <item>
+      <title>Native module translation</title>
+      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/native-module-translation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/native-module-translation/</guid>
+      <description>Native module translation To find out the basics of module translation, read Module Translation. In PrestaShop lingo, &amp;ldquo;native modules&amp;rdquo; refers to all the modules that are bundled and distributed with the Core.
+In difference with 3rd party modules, native modules&#39; translation catalogues are distributed with the Core itself. Thanks to this, Native modules are translated using the New translation system since 1.7.0.</description>
     </item>
     
     <item>
@@ -1696,6 +1770,16 @@ Users will be able to choose the layout for each page from the theme&amp;rsquo;s
     </item>
     
     <item>
+      <title>Tips and tricks</title>
+      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-tips/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-tips/</guid>
+      <description>Translation tips and tricks Adding new wordings Wordings for the Core and Native modules can only be translated if they are declared in PrestaShop&amp;rsquo;s default translation catalogue. Therefore, whenever a new wording is added to the core or to a native module, it must be added to the default catalogue as well.
+Normally you would have to manually add each wording the appropriate default catalogue files (located in the app/Resources/translations/default folder).</description>
+    </item>
+    
+    <item>
       <title>Cleaning up</title>
       <link>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/clean-up/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1760,17 +1844,6 @@ Available options    Properties Type Expected value     field string required Re
     </item>
     
     <item>
-      <title>Testing</title>
-      <link>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/testing/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/testing/</guid>
-      <description>Testing You are encouraged to add both unit and functional tests for every new class you have created.
-You must add a smoke test (also called &amp;ldquo;survival&amp;rdquo;) for every new page you migrate.
-Smoke testing A smoke test is a really simple and basic test that ensure the page will load with the right HTTP code. This won&amp;rsquo;t ensure the page will works as expected but if the test fails, this ensure the page is not functional.</description>
-    </item>
-    
-    <item>
       <title>UIKit</title>
       <link>https://devdocs.prestashop.com/1.7/development/uikit/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1779,6 +1852,16 @@ Smoke testing A smoke test is a really simple and basic test that ensure the pag
       <description>What&amp;rsquo;s the PrestaShop UIKit? The UIKit is a project extending Bootstrap 4 in order to provide some components with PrestaShop&amp;rsquo;s colors. You can see every component on this page.
 How do we use the UIKit? We use it by adding it into our npm dependency, and then you&amp;rsquo;ve multiple possibilities to use it.
  You can import dist files, it means that you won&amp;rsquo;t be able to use our variables outside of the UIKit.</description>
+    </item>
+    
+    <item>
+      <title>Validation</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/validation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/migration-guide/validation/</guid>
+      <description>Validation The purpose of validation is to protect the application from failures, state inconsistency, security related issues etc. PrestaShop has few different levels of validation:
+ Forms (the CRUD or Settings) - are using Symfony validation constraints to prevent the user from providing invalid information while also enriching the user experience. For example if a form input expects Yes or No, but user submitted value XYZ we want to reject the data and inform the user what was wrong.</description>
     </item>
     
     <item>
@@ -1804,6 +1887,16 @@ Tabs registration In order to register new links, open your main module class.</
     </item>
     
     <item>
+      <title>Address domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/address/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/address/</guid>
+      <description>Address domain Address Commands AddCustomerAddressCommand PrestaShop\PrestaShop\Core\Domain\Address\Command\AddCustomerAddressCommand Adds new customer address
+   Command details      Constructor parameters  $int $customerId $string $addressAlias $string $firstName $string $lastName $string $address $string $city $int $countryId $string $postcode $?string $dni = NULL $?string $company = NULL $?string $vat_number = NULL $?string $address2 = NULL $int $id_state = 0 $?string $phone = NULL $?string $phone_mobile = NULL $?string $other = NULL    Handler class PrestaShop\PrestaShop\Adapter\Address\CommandHandler\AddCustomerAddressHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Address\CommandHandler\AddCustomerAddressHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId    AddManufacturerAddressCommand PrestaShop\PrestaShop\Core\Domain\Address\Command\AddManufacturerAddressCommand Adds new address</description>
+    </item>
+    
+    <item>
       <title>Addresses</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/addresses/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1813,12 +1906,34 @@ Tabs registration In order to register new links, open your main module class.</
     </item>
     
     <item>
+      <title>Attachment domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/attachment/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/attachment/</guid>
+      <description>Attachment domain Attachment Commands AddAttachmentCommand PrestaShop\PrestaShop\Core\Domain\Attachment\Command\AddAttachmentCommand Attachment creation command
+   Command details      Constructor parameters  $array $localizedNames $array $localizedDescriptions    Handler class PrestaShop\PrestaShop\Adapter\Attachment\CommandHandler\AddAttachmentHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Attachment\CommandHandler\AddAttachmentHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Attachment\ValueObject\AttachmentId    BulkDeleteAttachmentsCommand PrestaShop\PrestaShop\Core\Domain\Attachment\Command\BulkDeleteAttachmentsCommand Bulk delete attachment command is responsible for deleting Attachment
+   Command details      Constructor parameters  $array $attachmentIds    Handler class PrestaShop\PrestaShop\Adapter\Attachment\CommandHandler\BulkDeleteAttachmentsHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Attachment\CommandHandler\BulkDeleteAttachmentsHandlerInterface   Return type void    DeleteAttachmentCommand PrestaShop\PrestaShop\Core\Domain\Attachment\Command\DeleteAttachmentCommand Delete attachment command is responsible for deleting Attachment</description>
+    </item>
+    
+    <item>
       <title>Attachments</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/attachments/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/attachments/</guid>
-      <description>Resources for Attachments Attachment    Name Format Required Max size Description     file isGenericName ✔️ 40    file_name isGenericName ❌ 128    file_size isUnsignedId ❌     mime isCleanHtml ✔️ 128    name isGenericName ✔️ 32    description isCleanHtml ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+      <description>Resources for Attachments  Attachment    Name Format Required Max size Description     file isGenericName ✔️ 40    file_name isGenericName ❌ 128    file_size isUnsignedId ❌     mime isCleanHtml ✔️ 128    name isGenericName ✔️ 32    description isCleanHtml ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Back Office Help sidebar</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/back-office-help-sidebar/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/back-office-help-sidebar/</guid>
+      <description>The Back Office Help sidebar Back Office controller returns Back Office HTML pages.
+Most of these Back Office pages have a common HTML structure:
+ a layout at the top a menu navigation bar on the left the page content at the center a collapsable right sidebar that contains documentation  About the help sidebar content When the BO user clicks on the &amp;lsquo;Help&amp;rsquo; button, the sidebar opens and displays the related Documentation page for the Back Office page that the user browses.</description>
     </item>
     
     <item>
@@ -1832,12 +1947,34 @@ As with all shortcodes, keep in mind that headers inside won&amp;rsquo;t appear 
     </item>
     
     <item>
+      <title>Carrier domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/carrier/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/carrier/</guid>
+      <description>Carrier domain Carrier Commands BulkDeleteCarrierCommand PrestaShop\PrestaShop\Core\Domain\Carrier\Command\BulkDeleteCarrierCommand Bulk deletes carriers
+   Command details      Constructor parameters  $array $carrierIds    Handler class PrestaShop\PrestaShop\Adapter\Carrier\CommandHandler\BulkDeleteCarrierHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Carrier\CommandHandler\BulkDeleteCarrierHandlerInterface   Return type void    BulkToggleCarrierStatusCommand PrestaShop\PrestaShop\Core\Domain\Carrier\Command\BulkToggleCarrierStatusCommand Bulk toggles carrier status
+   Command details      Constructor parameters  $array $carrierIds $bool $expectedStatus    Handler class PrestaShop\PrestaShop\Adapter\Carrier\CommandHandler\BulkToggleCarrierStatusHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Carrier\CommandHandler\BulkToggleCarrierStatusHandlerInterface   Return type void    DeleteCarrierCommand PrestaShop\PrestaShop\Core\Domain\Carrier\Command\DeleteCarrierCommand Deletes carrier</description>
+    </item>
+    
+    <item>
       <title>Carriers</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/carriers/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/carriers/</guid>
       <description>Resources for Carriers Carrier    Name Format Required Max size Not filterable Description     deleted isBool ❌      is_module isBool ❌      id_tax_rules_group  ❌  true Tax rules group ID   id_reference  ❌   Reference ID   name isCarrierName ✔️ 64     active isBool ✔️      is_free isBool ❌      url isAbsoluteUrl ❌      shipping_handling isBool ❌      shipping_external  ❌      range_behavior isBool ❌      shipping_method isUnsignedInt ❌      max_width isUnsignedInt ❌      max_height isUnsignedInt ❌      max_depth isUnsignedInt ❌      max_weight isFloat ❌      grade isUnsignedInt ❌ 1     external_module_name  ❌ 64     need_range  ❌      position  ❌      delay isGenericName ✔️ 512      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Cart domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cart/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cart/</guid>
+      <description>Cart domain Cart Commands AddCartRuleToCartCommand PrestaShop\PrestaShop\Core\Domain\Cart\Command\AddCartRuleToCartCommand Adds cart rule to given cart.
+   Command details      Constructor parameters  $int $cartId $int $cartRuleId    Handler class PrestaShop\PrestaShop\Adapter\Cart\CommandHandler\AddCartRuleToCartHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Cart\CommandHandler\AddCartRuleToCartHandlerInterface   Return type void    AddCustomizationCommand PrestaShop\PrestaShop\Core\Domain\Cart\Command\AddCustomizationCommand Adds product customization
+   Command details      Constructor parameters  $int $cartId $int $productId $array $customizationValuesByFieldIds    Handler class PrestaShop\PrestaShop\Adapter\Cart\CommandHandler\AddCustomizationHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Cart\CommandHandler\AddCustomizationHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Product\Customization\ValueObject\CustomizationId    AddProductToCartCommand PrestaShop\PrestaShop\Core\Domain\Cart\Command\AddProductToCartCommand Responsible for adding product to cart</description>
     </item>
     
     <item>
@@ -1850,6 +1987,16 @@ As with all shortcodes, keep in mind that headers inside won&amp;rsquo;t appear 
     </item>
     
     <item>
+      <title>CartRule domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cart-rule/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cart-rule/</guid>
+      <description>CartRule domain CartRule Commands AddCartRuleCommand PrestaShop\PrestaShop\Core\Domain\CartRule\Command\AddCartRuleCommand Adds new cart rule
+   Command details      Constructor parameters  $array $localizedNames $bool $highlightInCart $bool $allowPartialUse $int $priority $bool $isActive $DateTime $validFrom $DateTime $validTo $int $totalQuantity $int $quantityPerUser $PrestaShop\PrestaShop\Core\Domain\CartRule\ValueObject\CartRuleAction\CartRuleActionInterface $cartRuleAction $float $minimumAmount $int $minimumAmountCurrencyId $bool $isMinimumAmountTaxExcluded $bool $isMinimumAmountShippingExcluded    Handler class PrestaShop\PrestaShop\Adapter\CartRule\CommandHandler\AddCartRuleHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CartRule\CommandHandler\AddCartRuleHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\CartRule\ValueObject\CartRuleId    BulkDeleteCartRuleCommand PrestaShop\PrestaShop\Core\Domain\CartRule\Command\BulkDeleteCartRuleCommand Deletes cart rules in bulk action</description>
+    </item>
+    
+    <item>
       <title>Carts</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/carts/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1859,12 +2006,33 @@ As with all shortcodes, keep in mind that headers inside won&amp;rsquo;t appear 
     </item>
     
     <item>
+      <title>CatalogPriceRule domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/catalog-price-rule/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/catalog-price-rule/</guid>
+      <description>CatalogPriceRule domain CatalogPriceRule Commands AddCatalogPriceRuleCommand PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\AddCatalogPriceRuleCommand Adds new catalog price rule with provided data
+   Command details      Constructor parameters  $string $name $int $currencyId $int $countryId $int $groupId $int $fromQuantity $string $reductionType $float $reductionValue $int $shopId $bool $includeTax $float $price    Handler class PrestaShop\PrestaShop\Adapter\CatalogPriceRule\CommandHandler\AddCatalogPriceRuleHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\CommandHandler\AddCatalogPriceRuleHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\ValueObject\CatalogPriceRuleId    BulkDeleteCatalogPriceRuleCommand PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\BulkDeleteCatalogPriceRuleCommand Deletes catalog price rules in bulk acton</description>
+    </item>
+    
+    <item>
       <title>Categories</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/categories/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/categories/</guid>
       <description>Resources for Categories Category    Name Format Required Writable Max size Not filterable Description     id_parent isUnsignedInt ❌ ✔️   Parent ID   level_depth isUnsignedInt ❌ ❌      nb_products_recursive  ❌ ❌  true    active isBool ✔️ ✔️      id_shop_default isUnsignedId ❌ ✔️   Default shop ID   is_root_category isBool ❌ ✔️      position  ❌ ✔️      date_add isDate ❌ ✔️      date_upd isDate ❌ ✔️      name isCatalogName ✔️ ✔️ 128     link_rewrite isLinkRewrite ✔️ ✔️ 128     description isCleanHtml ❌ ✔️      meta_title isGenericName ❌ ✔️ 255     meta_description isGenericName ❌ ✔️ 512     meta_keywords isGenericName ❌ ✔️ 255     associations  ❌ ✔️       Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Category domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/category/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/category/</guid>
+      <description>Category domain Category Commands AddCategoryCommand PrestaShop\PrestaShop\Core\Domain\Category\Command\AddCategoryCommand Class AddCategoryCommand adds new category.
+   Command details      Constructor parameters  $array $localizedNames $array $localizedLinkRewrites $bool $isActive $int $parentCategoryId    Handler class PrestaShop\PrestaShop\Adapter\Category\CommandHandler\AddCategoryHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler\AddCategoryHandlerInterface   Return type void    AddRootCategoryCommand PrestaShop\PrestaShop\Core\Domain\Category\Command\AddRootCategoryCommand Class AddRootCategoryCommand adds new root category.
+   Command details      Constructor parameters  $array $name $array $linkRewrite $bool $isActive    Handler class PrestaShop\PrestaShop\Adapter\Category\CommandHandler\AddRootCategoryHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler\AddRootCategoryHandlerInterface   Return type void    BulkDeleteCategoriesCommand PrestaShop\PrestaShop\Core\Domain\Category\Command\BulkDeleteCategoriesCommand Class BulkDeleteCategoriesCommand.</description>
     </item>
     
     <item>
@@ -1919,6 +2087,38 @@ Updated dependencies The following dependencies have been updated in order to pr
     </item>
     
     <item>
+      <title>Changes in PrestaShop 1.7.8</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/core-updates/1.7.8/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/core-updates/1.7.8/</guid>
+      <description>Notable changes in PrestaShop 1.7.8 PHP support PrestaShop 1.7.8 adds supports for PHP 7.4.
+Updated dependencies The following dependencies have been updated in order to provide support for PHP 7.4:
+Production dependencies    Package name From To Compare     beberlei/doctrineextensions v1.2.6 v1.2.7 &amp;hellip;   composer/ca-bundle 1.2.6 1.2.8 &amp;hellip;   doctrine/annotations v1.8.0 1.10.4 &amp;hellip;   doctrine/cache 1.10.0 1.10.2 &amp;hellip;   doctrine/collections 1.6.4 1.</description>
+    </item>
+    
+    <item>
+      <title>CmsPage domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cms-page/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cms-page/</guid>
+      <description>CmsPage domain CmsPage Commands AddCmsPageCommand PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\AddCmsPageCommand Adds new cms page
+   Command details      Constructor parameters  $int $cmsPageCategoryId $array $localizedTitle $array $localizedMetaTitle $array $localizedMetaDescription $array $LocalizedMetaKeyword $array $localizedFriendlyUrl $array $localizedContent $bool $indexedForSearch $bool $displayed $array $shopAssociation    Handler class PrestaShop\PrestaShop\Adapter\CMS\Page\CommandHandler\AddCmsPageHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CmsPage\CommandHandler\AddCmsPageHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\CmsPage\ValueObject\CmsPageId    BulkDeleteCmsPageCommand PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\BulkDeleteCmsPageCommand Deletes multiple cms pages according to given array.</description>
+    </item>
+    
+    <item>
+      <title>CmsPageCategory domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cms-page-category/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/cms-page-category/</guid>
+      <description>CmsPageCategory domain CmsPageCategory Commands AddCmsPageCategoryCommand PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\AddCmsPageCategoryCommand Class AddCmsPageCategoryCommand is responsible for adding cms page category.
+   Command details      Constructor parameters  $array $localisedName $array $localisedFriendlyUrl $int $parentId $bool $isDisplayed    Handler class PrestaShop\PrestaShop\Adapter\CMS\PageCategory\CommandHandler\AddCmsPageCategoryHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\CommandHandler\AddCmsPageCategoryHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\ValueObject\CmsPageCategoryId    BulkDeleteCmsPageCategoryCommand PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\BulkDeleteCmsPageCategoryCommand Class BulkDeleteCmsPageCategoryCommand is responsible for deleting multiple cms page categories.
+   Command details      Constructor parameters  $array $cmsPageCategoryIds    Handler class PrestaShop\PrestaShop\Adapter\CMS\PageCategory\CommandHandler\BulkDeleteCmsPageCategoryHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\CommandHandler\BulkDeleteCmsPageCategoryHandlerInterface   Return type void    BulkDisableCmsPageCategoryCommand PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\BulkDisableCmsPageCategoryCommand Class BulkDisableCmsPageCategoryCommand is responsible for disabling cms category pages.</description>
+    </item>
+    
+    <item>
       <title>Code of Conduct</title>
       <link>https://devdocs.prestashop.com/1.7/project/code-of-conduct/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1937,12 +2137,33 @@ Updated dependencies The following dependencies have been updated in order to pr
     </item>
     
     <item>
+      <title>Configuration domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/configuration/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/configuration/</guid>
+      <description>Configuration domain Configuration Commands SwitchDebugModeCommand PrestaShop\PrestaShop\Core\Domain\Configuration\Command\SwitchDebugModeCommand Switches debug mode on/off
+   Command details      Constructor parameters  $bool $enableDebugMode    Handler class PrestaShop\PrestaShop\Adapter\Configuration\CommandHandler\SwitchDebugModeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Configuration\CommandHandler\SwitchDebugModeHandlerInterface   Return type void    Configuration Queries </description>
+    </item>
+    
+    <item>
       <title>Configurations</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/configurations/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/configurations/</guid>
       <description>Resources for Configurations Configuration    Name Format Required Max size Description     value  ❌     name isConfigName ✔️ 254    id_shop_group isUnsignedId ❌  Shop group ID   id_shop isUnsignedId ❌  Shop ID   date_add isDate ❌     date_upd isDate ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;configuration&amp;gt; &amp;lt;id&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/id&amp;gt; &amp;lt;value&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/value&amp;gt; &amp;lt;name&amp;gt;&amp;lt;!</description>
+    </item>
+    
+    <item>
+      <title>Contact domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/contact/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/contact/</guid>
+      <description>Contact domain Contact Commands AddContactCommand PrestaShop\PrestaShop\Core\Domain\Contact\Command\AddContactCommand Class AddContactCommand is responsible for adding the contact data.
+   Command details      Constructor parameters  $array $localisedTitles $bool $isMessageSavingEnabled    Handler class PrestaShop\PrestaShop\Adapter\Contact\CommandHandler\AddContactHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Contact\CommandHandler\AddContactHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Contact\ValueObject\ContactId    EditContactCommand PrestaShop\PrestaShop\Core\Domain\Contact\Command\EditContactCommand Class EditContactCommand is responsible for editing contact data.
+   Command details      Constructor parameters  $int $contactId    Handler class PrestaShop\PrestaShop\Adapter\Contact\CommandHandler\EditContactHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Contact\CommandHandler\EditContactHandlerInterface   Return type void    Contact Queries GetContactForEditing PrestaShop\PrestaShop\Core\Domain\Contact\Query\GetContactForEditing Class GetContactForEditing is responsible for getting the data related with contact entity.</description>
     </item>
     
     <item>
@@ -1964,12 +2185,33 @@ Updated dependencies The following dependencies have been updated in order to pr
     </item>
     
     <item>
+      <title>Context helper</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/console/context-helper/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/console/context-helper/</guid>
+      <description>CLI Context helper The legacy framework of PrestaShop was not built to be run from a Command Line.
+The consequence is that many of its functions require specific data to be properly initialized, and these parts are being initialized when an HTTP request is handled by the framework.
+In order to use legacy classes and components in Console, you need to initialize these parts. To make it easy, a LegacyContextLoader helper class was introduced in version 1.</description>
+    </item>
+    
+    <item>
       <title>Countries</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/countries/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/countries/</guid>
       <description>Resources for Countries Country    Name Format Required Max size Description     id_zone isUnsignedId ✔️  Zone ID   id_currency isUnsignedId ❌  Currency ID   call_prefix isInt ❌     iso_code isLanguageIsoCode ✔️ 3    active isBool ❌     contains_states isBool ✔️     need_identification_number isBool ✔️     need_zip_code isBool ❌     zip_code_format isZipCodeFormat ❌     display_tax_label isBool ✔️     name isGenericName ✔️ 64     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Country domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/country/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/country/</guid>
+      <description>Country domain Country Commands Country Queries GetCountryRequiredFields PrestaShop\PrestaShop\Core\Domain\Country\Query\GetCountryRequiredFields Query for getting country required fields
+   Query details      Constructor parameters  $int $countryId    Handler class PrestaShop\PrestaShop\Adapter\Country\QueryHandler\GetCountryRequiredFieldsHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Country\QueryHandler\GetCountryRequiredFieldsHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Country\QueryResult\CountryRequiredFields    </description>
     </item>
     
     <item>
@@ -1983,12 +2225,43 @@ Type options    Option Type Default value Description      choices array Array o
     </item>
     
     <item>
+      <title>CreditSlip domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/credit-slip/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/credit-slip/</guid>
+      <description>CreditSlip domain CreditSlip Commands CreditSlip Queries GetCreditSlipIdsByDateRange PrestaShop\PrestaShop\Core\Domain\CreditSlip\Query\GetCreditSlipIdsByDateRange Gets CreditSlipIds for provided date range
+   Query details      Constructor parameters  $DateTime $dateTimeFrom $DateTime $dateTimeTo    Handler class PrestaShop\PrestaShop\Adapter\CreditSlip\QueryHandler\GetCreditSlipIdsByDateRangeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CreditSlip\QueryHandler\GetCreditSlipIdsByDateRangeHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\CreditSlip\ValueObject\CreditSlipId[]    </description>
+    </item>
+    
+    <item>
       <title>Currencies</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/currencies/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/currencies/</guid>
       <description>Resources for Currencies Currency    Name Format Required Max size Not filterable Description     names  ❌      name isGenericName ✔️ 255 true    symbol  ❌ 255     iso_code isLanguageIsoCode ✔️ 3     numeric_iso_code isNumericIsoCode ❌ 3     precision isInt ❌      conversion_rate isUnsignedFloat ✔️      deleted isBool ❌      active isBool ❌      unofficial isBool ❌      modified isBool ❌      pattern  ❌ 255      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Currency domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/currency/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/currency/</guid>
+      <description>Currency domain Currency Commands AddCurrencyCommand PrestaShop\PrestaShop\Core\Domain\Currency\Command\AddCurrencyCommand Class AddCurrencyCommand used to add an official currency
+   Command details      Constructor parameters  $string $isoCode $float $exchangeRate $bool $isEnabled    Handler class PrestaShop\PrestaShop\Adapter\Currency\CommandHandler\AddOfficialCurrencyHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Currency\CommandHandler\AddCurrencyHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId    AddUnofficialCurrencyCommand PrestaShop\PrestaShop\Core\Domain\Currency\Command\AddUnofficialCurrencyCommand Class AddUnofficialCurrencyCommand used to add an alternative currency
+   Command details      Constructor parameters  $string $isoCode $float $exchangeRate $bool $isEnabled    Handler class PrestaShop\PrestaShop\Adapter\Currency\CommandHandler\AddUnofficialCurrencyHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Currency\CommandHandler\AddUnofficialCurrencyHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId    BulkDeleteCurrenciesCommand PrestaShop\PrestaShop\Core\Domain\Currency\Command\BulkDeleteCurrenciesCommand Deletes given currencies</description>
+    </item>
+    
+    <item>
+      <title>Customer domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/customer/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/customer/</guid>
+      <description>Customer domain Customer Commands AddCustomerCommand PrestaShop\PrestaShop\Core\Domain\Customer\Command\AddCustomerCommand Adds new customer with provided data
+   Command details      Constructor parameters  $string $firstName $string $lastName $string $email $string $password $int $defaultGroupId $array $groupIds $int $shopId $?int $genderId = NULL $?bool $isEnabled = true $?bool $isPartnerOffersSubscribed = false $?string $birthday = NULL    Handler class PrestaShop\PrestaShop\Adapter\Customer\CommandHandler\AddCustomerHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Customer\CommandHandler\AddCustomerHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId    BulkDeleteCustomerCommand PrestaShop\PrestaShop\Core\Domain\Customer\Command\BulkDeleteCustomerCommand Deletes given customers.</description>
     </item>
     
     <item>
@@ -2010,12 +2283,33 @@ Type options    Option Type Default value Description      choices array Array o
     </item>
     
     <item>
+      <title>CustomerMessage domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/customer-message/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/customer-message/</guid>
+      <description>CustomerMessage domain CustomerMessage Commands AddOrderCustomerMessageCommand PrestaShop\PrestaShop\Core\Domain\CustomerMessage\Command\AddOrderCustomerMessageCommand This command adds/sends message to the customer related with the order.
+   Command details      Constructor parameters  $int $orderId $string $message $bool $isPrivate    Handler class PrestaShop\PrestaShop\Adapter\CustomerService\CommandHandler\AddOrderCustomerMessageHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CustomerMessage\CommandHandler\AddOrderCustomerMessageHandlerInterface   Return type void    CustomerMessage Queries </description>
+    </item>
+    
+    <item>
       <title>Customers</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/customers/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/customers/</guid>
       <description>Resources for Customers Customer    Name Format Required Writable Max size Description     id_default_group  ❌ ✔️  Default group ID   id_lang isUnsignedId ❌ ✔️  Lang ID   newsletter_date_add  ❌ ✔️     ip_registration_newsletter  ❌ ✔️     last_passwd_gen  ❌ ❌     secure_key isMd5 ❌ ❌     deleted isBool ❌ ✔️     passwd isPasswd ✔️ ✔️ 255    lastname isCustomerName ✔️ ✔️ 255    firstname isCustomerName ✔️ ✔️ 255    email isEmail ✔️ ✔️ 255    id_gender isUnsignedId ❌ ✔️  Gender ID   birthday isBirthDate ❌ ✔️     newsletter isBool ❌ ✔️     optin isBool ❌ ✔️     website isUrl ❌ ✔️     company isGenericName ❌ ✔️     siret isGenericName ❌ ✔️     ape isApe ❌ ✔️     outstanding_allow_amount isFloat ❌ ✔️     show_public_prices isBool ❌ ✔️     id_risk isUnsignedInt ❌ ✔️  Risk ID   max_payment_days isUnsignedInt ❌ ✔️     active isBool ❌ ✔️     note  ❌ ✔️ 65000    is_guest isBool ❌ ✔️     id_shop isUnsignedId ❌ ✔️  Shop ID   id_shop_group isUnsignedId ❌ ✔️  Shop group ID   date_add isDate ❌ ✔️     date_upd isDate ❌ ✔️     reset_password_token isSha1 ❌ ✔️ 40    reset_password_validity isDateOrNull ❌ ✔️     associations  ❌ ✔️      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>CustomerService domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/customer-service/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/customer-service/</guid>
+      <description>CustomerService domain CustomerService Commands ForwardCustomerThreadCommand PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ForwardCustomerThreadCommand Forwards customer thread
+   Command details      Constructor parameters    Handler class PrestaShop\PrestaShop\Adapter\CustomerService\CommandHandler\ForwardCustomerThreadHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CustomerService\CommandHandler\ForwardCustomerThreadHandlerInterface   Return type void    ReplyToCustomerThreadCommand PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ReplyToCustomerThreadCommand Reply to given customer thread
+   Command details      Constructor parameters  $int $customerThreadId $string $replyMessage    Handler class PrestaShop\PrestaShop\Adapter\CustomerService\CommandHandler\ReplyToCustomerThreadHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\CustomerService\CommandHandler\ReplyToCustomerThreadHandlerInterface   Return type void    UpdateCustomerThreadStatusCommand PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\UpdateCustomerThreadStatusCommand Updates customer thread with given status</description>
     </item>
     
     <item>
@@ -2061,6 +2355,17 @@ Code example &amp;lt;?php // path/to/your/CustomType.php  use PrestaShopBundle\F
     </item>
     
     <item>
+      <title>Employee domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/employee/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/employee/</guid>
+      <description>Employee domain Employee Commands AddEmployeeCommand PrestaShop\PrestaShop\Core\Domain\Employee\Command\AddEmployeeCommand Adds new employee with given data
+   Command details      Constructor parameters  $string $firstName $string $lastName $string $email $string $plainPassword $int $defaultPageId $int $languageId $bool $active $int $profileId $array $shopAssociation $bool $hasEnabledGravatar = false    Handler class PrestaShop\PrestaShop\Adapter\Profile\Employee\CommandHandler\AddEmployeeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Employee\CommandHandler\AddEmployeeHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId    BulkDeleteEmployeeCommand PrestaShop\PrestaShop\Core\Domain\Employee\Command\BulkDeleteEmployeeCommand Class BulkDeleteEmployeeCommand.
+   Command details      Constructor parameters  $array $employeeIds    Handler class PrestaShop\PrestaShop\Adapter\Profile\Employee\CommandHandler\BulkDeleteEmployeeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Employee\CommandHandler\BulkDeleteEmployeeHandlerInterface   Return type void    BulkUpdateEmployeeStatusCommand PrestaShop\PrestaShop\Core\Domain\Employee\Command\BulkUpdateEmployeeStatusCommand Class UpdateEmployeesStatusCommand updates employees status.</description>
+    </item>
+    
+    <item>
       <title>Employees</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/employees/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2077,6 +2382,16 @@ Code example &amp;lt;?php // path/to/your/CustomType.php  use PrestaShopBundle\F
       <guid>https://devdocs.prestashop.com/1.7/themes/distribution/exporting/</guid>
       <description>Exporting your theme Creating a valid ZIP file There is no longer any theme data in the database with PrestaShop 1.7. Hence a theme is installed as soon as it is on the disk.
 If you want the theme to appears in the backoffice, it only needs to contain a config/theme.yml file. This will only display it, if you want to select it as your active theme, it has to be valid.</description>
+    </item>
+    
+    <item>
+      <title>Feature domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/feature/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/feature/</guid>
+      <description>Feature domain Feature Commands AddFeatureCommand PrestaShop\PrestaShop\Core\Domain\Feature\Command\AddFeatureCommand Adds new feature
+   Command details      Constructor parameters  $array $localizedNames `$array $shopAssociation = array (   )`     Handler class PrestaShop\PrestaShop\Adapter\Feature\CommandHandler\AddFeatureHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Feature\CommandHandler\AddFeatureHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Feature\ValueObject\FeatureId    AddFeatureValueCommand PrestaShop\PrestaShop\Core\Domain\Feature\Command\AddFeatureValueCommand Class AddFeatureValueCommand is used to add predefined feature values (as opposed to custom values which are only assigned to a Specific product)</description>
     </item>
     
     <item>
@@ -2108,7 +2423,17 @@ Code example &amp;lt;?php // path/to/your/CustomType.php  use PrestaShopBundle\F
       
       <guid>https://devdocs.prestashop.com/1.7/development/components/form/types-reference/generatable-text/</guid>
       <description>GeneratableTextType Extends TextType with additional button which allows to generate random value for input.
-Type options    Option Type Default value Description     generated_value_length int 32 The length of value to be generated    Required Javascript components    Component Description     ../admin-dev/themes/new-theme/js/components/form/generatable-input.js Generates a random value for input.    Code example &amp;lt;?php // path/to/your/CustomType.php  use PrestaShopBundle\Form\Admin\Type\GeneratableTextType; class CustomType { public function buildForm(FormBuilderInterface $builder, array $options) { $builder -&amp;gt;add(&amp;#39;key&amp;#39;, GeneratableTextType::class, [ &amp;#39;generated_value_length&amp;#39; =&amp;gt; 16, ]) ; } } Then in Javascript you have to enable GeneratableInput component.</description>
+Type options    Option Type Default value Description     generated_value_length int 32 The length of value to be generated    Required Javascript components    Component Description     ../admin-dev/themes/new-theme/js/components/generatable-input.js Generates a random value for input.    Code example &amp;lt;?php // path/to/your/CustomType.php  use PrestaShopBundle\Form\Admin\Type\GeneratableTextType; class CustomType { public function buildForm(FormBuilderInterface $builder, array $options) { $builder -&amp;gt;add(&amp;#39;key&amp;#39;, GeneratableTextType::class, [ &amp;#39;generated_value_length&amp;#39; =&amp;gt; 16, ]) ; } } Then in Javascript you have to enable GeneratableInput component.</description>
+    </item>
+    
+    <item>
+      <title>Generate a Symfony route</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/concepts/controllers/admin-controllers/route-generation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/concepts/controllers/admin-controllers/route-generation/</guid>
+      <description>Generate a Symfony route from a module Manual generation If the module uses a symfony controller then the best way of route generation is described in symfony docs. However, module, especially if using legacy controllers, don&amp;rsquo;t always have access to the symfony container or router. The Link object offers some helpers to help generate urls related to Symfony controllers and routes.
+Using router via Link::getUrlSmarty  &amp;lt;?php use Link; // Generate url with Symfony route $symfonyUrl = Link::getUrlSmarty(array(&amp;#39;entity&amp;#39; =&amp;gt; &amp;#39;sf&amp;#39;, &amp;#39;route&amp;#39; =&amp;gt; &amp;#39;admin_product_catalog&amp;#39;)); // Generate url with Symfony route and arguments $symfonyUrl = Link::getUrlSmarty(array( &amp;#39;entity&amp;#39; =&amp;gt; &amp;#39;sf&amp;#39;, &amp;#39;route&amp;#39; =&amp;gt; &amp;#39;admin_product_unit_action&amp;#39;, &amp;#39;sf-params&amp;#39; =&amp;gt; array( &amp;#39;action&amp;#39; =&amp;gt; &amp;#39;delete&amp;#39;, &amp;#39;id&amp;#39; =&amp;gt; 42, ) )); Using router via $link-&amp;gt;getAdminLink  &amp;lt;?</description>
     </item>
     
     <item>
@@ -2136,6 +2461,17 @@ Type options    Option Type Default value Description     generated_value_length
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/guests/</guid>
       <description>Resources for Guests Guest    Name Format Required Max size Description     id_customer isUnsignedId ❌  Customer ID   id_operating_system isUnsignedId ❌  Operating system ID   id_web_browser isUnsignedId ❌  Web browser ID   javascript isBool ❌     screen_resolution_x isInt ❌     screen_resolution_y isInt ❌     screen_color isInt ❌     sun_java isBool ❌     adobe_flash isBool ❌     adobe_director isBool ❌     apple_quicktime isBool ❌     real_player isBool ❌     windows_media isBool ❌     accept_language isGenericName ❌ 8    mobile_theme isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Hook domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/hook/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/hook/</guid>
+      <description>Hook domain Hook Commands UpdateHookStatusCommand PrestaShop\PrestaShop\Core\Domain\Hook\Command\UpdateHookStatusCommand Class UpdateHookStatusCommand update a given hook status
+   Command details      Constructor parameters  $int $hookId $bool $status    Handler class PrestaShop\PrestaShop\Adapter\Hook\CommandHandler\UpdateHookStatusCommandHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Hook\CommandHandler\UpdateHookStatusCommandHandlerInterface   Return type void    Hook Queries GetHookStatus PrestaShop\PrestaShop\Core\Domain\Hook\Query\GetHookStatus Get current status (enabled/disabled) for a given hook
+   Query details      Constructor parameters  $int $hookId    Handler class PrestaShop\PrestaShop\Adapter\Hook\QueryHandler\GetHookStatusHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Hook\QueryHandler\GetHookStatusHandlerInterface   Return type bool    </description>
     </item>
     
     <item>
@@ -2220,6 +2556,17 @@ Required Javascript components    Component Description     ../admin-dev/themes/
     </item>
     
     <item>
+      <title>Language domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/language/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/language/</guid>
+      <description>Language domain Language Commands AddLanguageCommand PrestaShop\PrestaShop\Core\Domain\Language\Command\AddLanguageCommand Adds new language with given data
+   Command details      Constructor parameters  $string $name $string $isoCode $string $tagIETF $string $shortDateFormat $string $fullDateFormat $string $flagImagePath $string $noPictureImagePath $bool $isRtl $bool $isActive $array $shopAssociation    Handler class PrestaShop\PrestaShop\Adapter\Language\CommandHandler\AddLanguageHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Language\CommandHandler\AddLanguageHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\LanguageId    BulkDeleteLanguagesCommand PrestaShop\PrestaShop\Core\Domain\Language\Command\BulkDeleteLanguagesCommand Deletes given languages
+   Command details      Constructor parameters  $array $languageIds    Handler class PrestaShop\PrestaShop\Adapter\Language\CommandHandler\BulkDeleteLanguagesHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Language\CommandHandler\BulkDeleteLanguagesHandlerInterface   Return type void    BulkToggleLanguagesStatusCommand PrestaShop\PrestaShop\Core\Domain\Language\Command\BulkToggleLanguagesStatusCommand Enables/disables languages status</description>
+    </item>
+    
+    <item>
       <title>Languages</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/languages/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2259,6 +2606,27 @@ PrestaShop&amp;rsquo;s Native Modules and the Classic theme are released under t
       <description>Localization packs Wordings in the software are exported into Crowdin, a translation platform. This allows contributors to translate these into all supported languages.
 Each night, a cron job fetches translations from Crowdin, updates the PrestaShop/TranslationFiles repository with new updates, and deploys translations to domain i18n.prestashop.com.
 i18n.prestashop.com is a domain hosted by PrestaShop company to store all supported Languages Localization Packages. This is the domain where localization packs are downloaded when you use the &amp;ldquo;Download a Language Pack&amp;rdquo; feature in Back Office.</description>
+    </item>
+    
+    <item>
+      <title>MailTemplate domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/mail-template/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/mail-template/</guid>
+      <description>MailTemplate domain MailTemplate Commands GenerateThemeMailTemplatesCommand PrestaShop\PrestaShop\Core\Domain\MailTemplate\Command\GenerateThemeMailTemplatesCommand Class GenerateThemeMailsCommand generates email theme�s templates for a specific language. If folders are not overridden in the command then MailTemplateGenerator will use the default output folders (in mails folder).
+   Command details      Constructor parameters  $string $themeName $string $language $?bool $overwriteTemplates = false $?string $coreMailsFolder = &amp;amp;#039;&amp;amp;#039; $?string $modulesMailFolder = &amp;amp;#039;&amp;amp;#039;    Handler class PrestaShop\PrestaShop\Core\Domain\MailTemplate\CommandHandler\GenerateThemeMailTemplatesCommandHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\MailTemplate\CommandHandler\GenerateThemeMailTemplatesCommandHandlerInterface   Return type void    MailTemplate Queries </description>
+    </item>
+    
+    <item>
+      <title>Manufacturer domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/manufacturer/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/manufacturer/</guid>
+      <description>Manufacturer domain Manufacturer Commands AddManufacturerCommand PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\AddManufacturerCommand Creates manufacturer with provided data
+   Command details      Constructor parameters  $string $name $bool $enabled $array $localizedShortDescriptions $array $localizedDescriptions $array $localizedMetaTitles $array $localizedMetaDescriptions $array $localizedMetaKeywords $array $shopAssociation    Handler class PrestaShop\PrestaShop\Adapter\Manufacturer\CommandHandler\AddManufacturerHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Manufacturer\CommandHandler\AddManufacturerHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Manufacturer\ValueObject\ManufacturerId    BulkDeleteManufacturerCommand PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\BulkDeleteManufacturerCommand Deletes manufacturers in bulk action
+   Command details      Constructor parameters  $array $manufacturerIds    Handler class PrestaShop\PrestaShop\Adapter\Manufacturer\CommandHandler\BulkDeleteManufacturerHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Manufacturer\CommandHandler\BulkDeleteManufacturerHandlerInterface   Return type void    BulkToggleManufacturerStatusCommand PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\BulkToggleManufacturerStatusCommand Toggles manufacturer status in bulk action</description>
     </item>
     
     <item>
@@ -2310,6 +2678,17 @@ Type options    Option Type Default value Description     multiple_choices array
     </item>
     
     <item>
+      <title>Meta domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/meta/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/meta/</guid>
+      <description>Meta domain Meta Commands AddMetaCommand PrestaShop\PrestaShop\Core\Domain\Meta\Command\AddMetaCommand Class AddMetaCommand is responsible for saving meta entities data.
+   Command details      Constructor parameters  $string $pageName    Handler class PrestaShop\PrestaShop\Adapter\Meta\CommandHandler\AddMetaHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Meta\CommandHandler\AddMetaHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Meta\ValueObject\MetaId    EditMetaCommand PrestaShop\PrestaShop\Core\Domain\Meta\Command\EditMetaCommand Class EditMetaCommand
+   Command details      Constructor parameters  $int $metaId    Handler class PrestaShop\PrestaShop\Adapter\Meta\CommandHandler\EditMetaHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Meta\CommandHandler\EditMetaHandlerInterface   Return type void    Meta Queries GetMetaForEditing PrestaShop\PrestaShop\Core\Domain\Meta\Query\GetMetaForEditing Class GetMetaForEditing is responsible for providing required data for GetMetaForEditingHandler to return meta data.</description>
+    </item>
+    
+    <item>
       <title>Migrating from PrestaShop 1.6</title>
       <link>https://devdocs.prestashop.com/1.7/themes/reference/migration-from-16/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2333,12 +2712,13 @@ Code example Add MoneyWithSuffixType to your form.
     </item>
     
     <item>
-      <title>Native module translation</title>
-      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/native-module-translation/</link>
+      <title>Multistore</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/concepts/multistore/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/native-module-translation/</guid>
-      <description>Native module translation The module&amp;rsquo;s text strings are written in English, but you might want French, Spanish or Polish shop owners to use your module too. You therefore have to translate those strings into those languages, both the front office and the back office strings. Ideally, you should translate your module in all the languages that are installed on your shop. This could be a tedious task, but a whole system has been put in place in order to help you out.</description>
+      <guid>https://devdocs.prestashop.com/1.7/modules/concepts/multistore/</guid>
+      <description>Specifics of multistore module development Usage of configuration variables As indicated in the Configuration section, some of the methods from the Configuration object have three optional parameters, which make it possible to target any other existing store on the current PrestaShop installation: id_shop, id_shop_group and id_lang.
+While these parameters can prove useful when having to handle multiple specific and known stores from one of the presented Configuration method, they are not recommended for general usage.</description>
     </item>
     
     <item>
@@ -2351,6 +2731,17 @@ Code example Add MoneyWithSuffixType to your form.
 Note {{% notice note %}} This is something you may want to know. {{% /notice %}} Renders to:
 This is something you may want to know. Tip {{% notice tip %}} Everything will be fine, trust me. {{% /notice %}} Renders to:
 Everything will be fine, trust me. Info {{% notice info %}} This is pretty important, you should pay attention.</description>
+    </item>
+    
+    <item>
+      <title>Notification domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/notification/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/notification/</guid>
+      <description>Notification domain Notification Commands UpdateEmployeeNotificationLastElementCommand PrestaShop\PrestaShop\Core\Domain\Notification\Command\UpdateEmployeeNotificationLastElementCommand Updates the last notification element from a given type seen by the employee
+   Command details      Constructor parameters  $string $type    Handler class PrestaShop\PrestaShop\Adapter\Notification\CommandHandler\UpdateEmployeeNotificationLastElementHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Notification\CommandHandler\UpdateEmployeeNotificationLastElementCommandHandlerInterface   Return type void    Notification Queries GetNotificationLastElements PrestaShop\PrestaShop\Core\Domain\Notification\Query\GetNotificationLastElements This Query return the last Notifications elements
+   Query details      Constructor parameters  $int $employeeId    Handler class PrestaShop\PrestaShop\Adapter\Notification\QueryHandler\GetNotificationLastElementsHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Notification\QueryHandler\GetNotificationLastElementsHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Notification\QueryResult\NotificationsResults    </description>
     </item>
     
     <item>
@@ -2436,6 +2827,17 @@ If you&amp;rsquo;ve done no benchmark beforehand, there is no way to ensure you 
     </item>
     
     <item>
+      <title>Order domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order/</guid>
+      <description>Order domain Order Commands AddCartRuleToOrderCommand PrestaShop\PrestaShop\Core\Domain\Order\Command\AddCartRuleToOrderCommand Adds cart rule to given order.
+   Command details      Constructor parameters  $int $orderId $string $cartRuleName $string $cartRuleType $string $value $?int $orderInvoiceId = NULL    Handler class PrestaShop\PrestaShop\Adapter\Order\CommandHandler\AddCartRuleToOrderHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Order\CommandHandler\AddCartRuleToOrderHandlerInterface   Return type void    AddOrderFromBackOfficeCommand PrestaShop\PrestaShop\Core\Domain\Order\Command\AddOrderFromBackOfficeCommand Adds new order from given cart.
+   Command details      Constructor parameters  $int $cartId $int $employeeId $string $orderMessage $string $paymentModuleName $int $orderStateId    Handler class PrestaShop\PrestaShop\Adapter\Order\CommandHandler\AddOrderFromBackOfficeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Order\CommandHandler\AddOrderFromBackOfficeHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Order\ValueObject\OrderId    AddPaymentCommand PrestaShop\PrestaShop\Core\Domain\Order\Payment\Command\AddPaymentCommand Adds payment for given order.</description>
+    </item>
+    
+    <item>
       <title>Order histories</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/order_histories/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2481,12 +2883,43 @@ If you&amp;rsquo;ve done no benchmark beforehand, there is no way to ensure you 
     </item>
     
     <item>
+      <title>OrderMessage domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order-message/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order-message/</guid>
+      <description>OrderMessage domain OrderMessage Commands AddOrderMessageCommand PrestaShop\PrestaShop\Core\Domain\OrderMessage\Command\AddOrderMessageCommand Add new order message
+   Command details      Constructor parameters  $array $localizedName $array $localizedMessage    Handler class PrestaShop\PrestaShop\Adapter\OrderMessage\CommandHandler\AddOrderMessageHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\OrderMessage\CommandHandler\AddOrderMessageHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\OrderMessage\ValueObject\OrderMessageId    BulkDeleteOrderMessageCommand PrestaShop\PrestaShop\Core\Domain\OrderMessage\Command\BulkDeleteOrderMessageCommand Delete given order messages
+   Command details      Constructor parameters  $array $orderMessageIds    Handler class PrestaShop\PrestaShop\Adapter\OrderMessage\CommandHandler\BulkDeleteOrderMessageHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\OrderMessage\CommandHandler\BulkDeleteOrderMessageHandlerInterface   Return type void    DeleteOrderMessageCommand PrestaShop\PrestaShop\Core\Domain\OrderMessage\Command\DeleteOrderMessageCommand Delete given order message</description>
+    </item>
+    
+    <item>
+      <title>OrderReturnState domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order-return-state/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order-return-state/</guid>
+      <description>OrderReturnState domain OrderReturnState Commands AddOrderReturnStateCommand PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\AddOrderReturnStateCommand Adds new order return state with provided data
+   Command details      Constructor parameters  $array $localizedNames $string $color    Handler class PrestaShop\PrestaShop\Adapter\OrderReturnState\CommandHandler\AddOrderReturnStateHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\OrderReturnState\CommandHandler\AddOrderReturnStateHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\OrderReturnState\ValueObject\OrderReturnStateId    EditOrderReturnStateCommand PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\EditOrderReturnStateCommand Edits provided order return state. It can edit either all or partial data. Only not-null values are considered when editing order return state.</description>
+    </item>
+    
+    <item>
       <title>Orders</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/orders/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/orders/</guid>
       <description>Resources for Orders Order    Name Format Required Not filterable Description     id_address_delivery isUnsignedId ✔️  Delivery address ID   id_address_invoice isUnsignedId ✔️  Invoice address ID   id_cart isUnsignedId ✔️  Cart ID   id_currency isUnsignedId ✔️  Currency ID   id_lang isUnsignedId ✔️  Lang ID   id_customer isUnsignedId ✔️  Customer ID   id_carrier isUnsignedId ✔️  Carrier ID   current_state isUnsignedId ❌     module isModuleName ✔️     invoice_number  ❌     invoice_date  ❌     delivery_number  ❌     delivery_date  ❌     valid  ❌     date_add isDate ❌     date_upd isDate ❌     shipping_number isTrackingNumber ❌ true    note isCleanHtml ❌     id_shop_group isUnsignedId ❌  Shop group ID   id_shop isUnsignedId ❌  Shop ID   secure_key isMd5 ❌     payment isGenericName ✔️     recyclable isBool ❌     gift isBool ❌     gift_message isMessage ❌     mobile_theme isBool ❌     total_discounts isPrice ❌     total_discounts_tax_incl isPrice ❌     total_discounts_tax_excl isPrice ❌     total_paid isPrice ✔️     total_paid_tax_incl isPrice ❌     total_paid_tax_excl isPrice ❌     total_paid_real isPrice ✔️     total_products isPrice ✔️     total_products_wt isPrice ✔️     total_shipping isPrice ❌     total_shipping_tax_incl isPrice ❌     total_shipping_tax_excl isPrice ❌     carrier_tax_rate isFloat ❌     total_wrapping isPrice ❌     total_wrapping_tax_incl isPrice ❌     total_wrapping_tax_excl isPrice ❌     round_mode isUnsignedId ❌     round_type isUnsignedId ❌     conversion_rate isFloat ✔️     reference  ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>OrderState domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order-state/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/order-state/</guid>
+      <description>OrderState domain OrderState Commands AddOrderStateCommand PrestaShop\PrestaShop\Core\Domain\OrderState\Command\AddOrderStateCommand Adds new order state with provided data
+   Command details      Constructor parameters  $array $localizedNames $string $color $bool $loggable $bool $invoice $bool $hidden $bool $sendEmail $bool $pdfInvoice $bool $pdfDelivery $bool $shipped $bool $paid $bool $delivery $array $localizedTemplates    Handler class PrestaShop\PrestaShop\Adapter\OrderState\CommandHandler\AddOrderStateHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\OrderState\CommandHandler\AddOrderStateHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\OrderState\ValueObject\OrderStateId    EditOrderStateCommand PrestaShop\PrestaShop\Core\Domain\OrderState\Command\EditOrderStateCommand Edits provided order state.</description>
     </item>
     
     <item>
@@ -2706,6 +3139,17 @@ We require from maintainers to take the necessary steps to make sure this accoun
     </item>
     
     <item>
+      <title>Product domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/product/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/product/</guid>
+      <description>Product domain Product Commands BulkDeleteAttributeCommand PrestaShop\PrestaShop\Core\Domain\Product\AttributeGroup\Attribute\Command\BulkDeleteAttributeCommand Deletes attributes in bulk action
+   Command details      Constructor parameters  $array $attributeIds    Handler class PrestaShop\PrestaShop\Adapter\Attribute\CommandHandler\BulkDeleteAttributeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Product\AttributeGroup\Attribute\CommandHandler\BulkDeleteAttributeHandlerInterface   Return type void    DeleteAttributeCommand PrestaShop\PrestaShop\Core\Domain\Product\AttributeGroup\Attribute\Command\DeleteAttributeCommand Deletes Attribute by provided id
+   Command details      Constructor parameters  $int $attributeId    Handler class PrestaShop\PrestaShop\Adapter\Attribute\CommandHandler\DeleteAttributeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Product\AttributeGroup\Attribute\CommandHandler\DeleteAttributeHandlerInterface   Return type void    BulkDeleteAttributeGroupCommand PrestaShop\PrestaShop\Core\Domain\Product\AttributeGroup\Command\BulkDeleteAttributeGroupCommand Deletes attribute groups in bulk action by provided ids</description>
+    </item>
+    
+    <item>
       <title>Product FAQ</title>
       <link>https://devdocs.prestashop.com/1.7/faq/product/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2770,6 +3214,17 @@ A: By default, when a product is displayed in a list its cover image is used, it
     </item>
     
     <item>
+      <title>Profile domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/profile/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/profile/</guid>
+      <description>Profile domain Profile Commands AddProfileCommand PrestaShop\PrestaShop\Core\Domain\Profile\Command\AddProfileCommand Adds new profile
+   Command details      Constructor parameters  $array $localizedNames    Handler class PrestaShop\PrestaShop\Adapter\Profile\CommandHandler\AddProfileHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Profile\CommandHandler\AddProfileHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId    BulkDeleteProfileCommand PrestaShop\PrestaShop\Core\Domain\Profile\Command\BulkDeleteProfileCommand Class BulkDeleteProfileCommand is a command to bulk delete profiles by given ids.
+   Command details      Constructor parameters  $array $profileIds    Handler class PrestaShop\PrestaShop\Adapter\Profile\CommandHandler\BulkDeleteProfileHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Profile\CommandHandler\BulkDeleteProfileHandlerInterface   Return type void    DeleteProfileCommand PrestaShop\PrestaShop\Core\Domain\Profile\Command\DeleteProfileCommand Class DeleteProfileCommand is a command to delete profile by given id.</description>
+    </item>
+    
+    <item>
       <title>Right-To-Left languages</title>
       <link>https://devdocs.prestashop.com/1.7/development/internationalization/rtl/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2778,6 +3233,18 @@ A: By default, when a product is displayed in a list its cover image is used, it
       <description>Right-to-Left languages PrestaShop supports Right-to-Left (RTL) languages natively, both in the Back Office and the Front Office. It can automatically transform themes to make them compatible with RTL languages.
 Any Front Office theme can be transformed automatically by PrestaShop. Read &amp;ldquo;RTL support&amp;rdquo; in the Themes section to learn more about this system.
 Back Office support The Back Office uses the same &amp;ldquo;theme-flipping&amp;rdquo; system as the Front Office feature. While for Front Office themes the transformation procedure must be triggered manually, in the BO this is performed automatically whenever an RTL language is activated on the shop, either by installing an RTL language or by setting up a language as RTL via edit in the BO.</description>
+    </item>
+    
+    <item>
+      <title>Router and Dispatcher component</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/router-dispatcher/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/router-dispatcher/</guid>
+      <description>Router and Dispatcher The legacy Dispatcher and the Symfony Router are in charge of parsing incoming HTTP requests and finding the right Controller to return HTTP response.
+Front office routing The Front office controllers lie in the controllers/front directory.
+The Dispatcher matches a given HTTP request with a Front Office controller.
+When you visit / on your shop, you are being returned the Homepage unless you have your shop installed in a subdirectory, then /your_subdirectory is your Homepage.</description>
     </item>
     
     <item>
@@ -2823,6 +3290,17 @@ Carrier details Information related to a shipping (= delivery method) may be fou
     </item>
     
     <item>
+      <title>Shop domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/shop/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/shop/</guid>
+      <description>Shop domain Shop Commands UploadLogosCommand PrestaShop\PrestaShop\Core\Domain\Shop\Command\UploadLogosCommand Uploads logo image files
+   Command details      Constructor parameters    Handler class PrestaShop\PrestaShop\Adapter\Shop\CommandHandler\UploadLogosHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Shop\CommandHandler\UploadLogosHandlerInterface   Return type void    Shop Queries GetLogosPaths PrestaShop\PrestaShop\Core\Domain\Shop\Query\GetLogosPaths Query responsible for getting header, email, invoice and favicon logos paths
+   Query details      Constructor parameters    Handler class PrestaShop\PrestaShop\Adapter\Shop\QueryHandler\GetLogosPathsHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Shop\QueryHandler\GetLogosPathsHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Shop\QueryResult\LogosPaths    SearchShops PrestaShop\PrestaShop\Core\Domain\Shop\Query\SearchShops Query responsible for getting shops for a given search term</description>
+    </item>
+    
+    <item>
       <title>Shop groups</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/shop_groups/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2860,6 +3338,17 @@ Type options    Option Type Default Description     multiple bool true Whether m
     </item>
     
     <item>
+      <title>ShowcaseCard domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/showcase-card/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/showcase-card/</guid>
+      <description>ShowcaseCard domain ShowcaseCard Commands CloseShowcaseCardCommand PrestaShop\PrestaShop\Core\Domain\ShowcaseCard\Command\CloseShowcaseCardCommand This command permanently closes a showcase card
+   Command details      Constructor parameters  $int $employeeId $string $showcaseCardName    Handler class PrestaShop\PrestaShop\Core\Domain\ShowcaseCard\CommandHandler\CloseShowcaseCardHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\ShowcaseCard\CommandHandler\CloseShowcaseCardHandlerInterface   Return type void    ShowcaseCard Queries GetShowcaseCardIsClosed PrestaShop\PrestaShop\Core\Domain\ShowcaseCard\Query\GetShowcaseCardIsClosed This query retrieves the &amp;quot;closed status&amp;quot; of a showcase card
+   Query details      Constructor parameters  $int $employeeId $string $showcaseCardName    Handler class PrestaShop\PrestaShop\Core\Domain\ShowcaseCard\QueryHandler\GetShowcaseCardIsClosedHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\ShowcaseCard\QueryHandler\GetShowcaseCardIsClosedHandlerInterface   Return type bool    </description>
+    </item>
+    
+    <item>
       <title>Smarty helper functions</title>
       <link>https://devdocs.prestashop.com/1.7/themes/reference/smarty-helpers/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2887,6 +3376,28 @@ Type options    Option Type Default Description     multiple bool true Whether m
     </item>
     
     <item>
+      <title>SpecificPrice domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/specific-price/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/specific-price/</guid>
+      <description>SpecificPrice domain SpecificPrice Commands AddSpecificPriceCommand PrestaShop\PrestaShop\Core\Domain\SpecificPrice\Command\AddSpecificPriceCommand Adds specific price
+   Command details      Constructor parameters  $int $productId $string $reductionType $float $reductionValue $bool $includeTax $float $price $int $fromQuantity    Handler class PrestaShop\PrestaShop\Adapter\SpecificPrice\CommandHandler\AddSpecificPriceHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\SpecificPrice\CommandHandler\AddSpecificPriceHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\SpecificPrice\ValueObject\SpecificPriceId    DeleteSpecificPriceByCartProductCommand PrestaShop\PrestaShop\Core\Domain\SpecificPrice\Command\DeleteSpecificPriceByCartProductCommand Deletes specific price by cart id
+   Command details      Constructor parameters  $int $cartId $int $productId    Handler class PrestaShop\PrestaShop\Adapter\SpecificPrice\CommandHandler\DeleteSpecificPriceByCartProductHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\SpecificPrice\CommandHandler\DeleteSpecificPriceByCartProductHandlerInterface   Return type void    SpecificPrice Queries </description>
+    </item>
+    
+    <item>
+      <title>SqlManagement domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/sql-management/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/sql-management/</guid>
+      <description>SqlManagement domain SqlManagement Commands AddSqlRequestCommand PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\AddSqlRequestCommand This command creates new SqlRequest entity with provided data.
+   Command details      Constructor parameters  $string $name $string $sql    Handler class PrestaShop\PrestaShop\Adapter\SqlManager\CommandHandler\AddSqlRequestHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\SqlManagement\CommandHandler\AddSqlRequestHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\SqlManagement\ValueObject\SqlRequestId    BulkDeleteSqlRequestCommand PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\BulkDeleteSqlRequestCommand Class BulkDeleteSqlRequestCommand deletes provided SqlRequests.
+   Command details      Constructor parameters  $array $sqlRequestIds    Handler class PrestaShop\PrestaShop\Adapter\SqlManager\CommandHandler\BulkDeleteSqlRequestHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\SqlManagement\CommandHandler\BulkDeleteSqlRequestHandlerInterface   Return type void    DeleteSqlRequestCommand PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\DeleteSqlRequestCommand Class DeleteSqlRequestCommand command delete SqlRequest by given id.</description>
+    </item>
+    
+    <item>
       <title>States</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/states/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2902,6 +3413,16 @@ Type options    Option Type Default Description     multiple bool true Whether m
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/stock_availables/</guid>
       <description>Resources for Stock availables Stock_available    Name Format Required Max size Description     id_product isUnsignedId ✔️  Product ID   id_product_attribute isUnsignedId ✔️  Product attribute ID   id_shop isUnsignedId ❌  Shop ID   id_shop_group isUnsignedId ❌  Shop group ID   quantity isInt ✔️ 10    depends_on_stock isBool ✔️     out_of_stock isInt ✔️     location isString ❌ 255     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Stock FAQ</title>
+      <link>https://devdocs.prestashop.com/1.7/faq/stock/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/faq/stock/</guid>
+      <description>Stock FAQ  StockAvailable StockMovement  Q: Where exactly can I find the stock of a specified product?
+A: All the stock information for every Product (and Combination) is stored in the StockAvailable entity/table. You will find duplicate values in Product and Combination object via their quantity fields, but they are deprecated fields that are only kept for backward compatibility and will be removed in future versions. The only true source of information for stock data is StockAvailable.</description>
     </item>
     
     <item>
@@ -2938,6 +3459,16 @@ Type options    Option Type Default Description     multiple bool true Whether m
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/stores/</guid>
       <description>Resources for Stores Store    Name Format Required Max size Description     id_country isUnsignedId ✔️  Country ID   id_state isNullOrUnsignedId ❌  State ID   hours isJson ❌ 65000    postcode  ❌ 12    city isCityName ✔️ 64    latitude isCoordinate ❌ 13    longitude isCoordinate ❌ 13    phone isPhoneNumber ❌ 16    fax isPhoneNumber ❌ 16    email isEmail ❌ 255    active isBool ✔️     date_add isDate ❌     date_upd isDate ❌     name isGenericName ✔️ 255    address1 isAddress ✔️ 255    address2 isAddress ❌ 255    note isCleanHtml ❌ 65000     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Supplier domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/supplier/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/supplier/</guid>
+      <description>Supplier domain Supplier Commands AddSupplierCommand PrestaShop\PrestaShop\Core\Domain\Supplier\Command\AddSupplierCommand Creates new supplier with provided data
+   Command details      Constructor parameters  $string $name $string $address $string $city $int $countryId $bool $enabled $array $localizedDescriptions $array $localizedMetaTitles $array $localizedMetaDescriptions $array $localizedMetaKeywords $array $shopAssociation $?string $address2 = NULL $?string $postCode = NULL $?int $stateId = NULL $?string $phone = NULL $?string $mobilePhone = NULL $?string $dni = NULL    Handler class PrestaShop\PrestaShop\Adapter\Supplier\CommandHandler\AddSupplierHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Supplier\CommandHandler\AddSupplierHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Supplier\ValueObject\SupplierId    BulkDeleteSupplierCommand PrestaShop\PrestaShop\Core\Domain\Supplier\Command\BulkDeleteSupplierCommand Class BulkDeleteSupplierCommand is responsible for deleting multiple suppliers.</description>
     </item>
     
     <item>
@@ -3007,12 +3538,44 @@ Code example Add SwitchType to your form.
     </item>
     
     <item>
+      <title>Symfony controllers &amp; routing</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/modern/controller-routing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/modern/controller-routing/</guid>
+      <description>Symfony controllers &amp;amp; routing Read the Symfony documentation on Controllers and Routing. Controllers are located in src/PrestaShopBundle/Controller/Admin folder. Starting on 1.7.3, controllers are being progressively organized in sub-folders following the Back Office menu. For instance, the TaxController is located in src/PrestaShop/Controller/Admin/Improve/International. Same applies to Improve, Sell sections etc.
+This is how the directory tree of controllers should look like:
+Controller/ └── Admin ├── Configure │ ├── AdvancedParameters │ └── ShopParameters ├── Improve │ ├── Design │ ├── International │ ├── Modules │ ├── Payment │ └── Shipping └── Sell ├── Catalog ├── Customers ├── CustomerService ├── Orders └── Stats Symfony Controllers should be thin by default and have only one responsibility: getting the HTTP Request from the client and returning an HTTP Response.</description>
+    </item>
+    
+    <item>
+      <title>Tab domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/tab/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/tab/</guid>
+      <description>Tab domain Tab Commands UpdateTabStatusByClassNameCommand PrestaShop\PrestaShop\Core\Domain\Tab\Command\UpdateTabStatusByClassNameCommand __
+   Command details      Constructor parameters  $string $className $bool $status    Handler class PrestaShop\PrestaShop\Adapter\Tab\CommandHandler\UpdateTabStatusByClassNameHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Tab\CommandHandler\UpdateTabStatusByClassNameHandlerInterface   Return type void    Tab Queries </description>
+    </item>
+    
+    <item>
       <title>Tags</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/tags/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/tags/</guid>
       <description>Resources for Tags Tag    Name Format Required Max size Description     id_lang isUnsignedId ✔️  Lang ID   name isGenericName ✔️ 32     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;tag&amp;gt; &amp;lt;id&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/id&amp;gt; &amp;lt;id_lang&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/id_lang&amp;gt; &amp;lt;name&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/name&amp;gt; &amp;lt;/tag&amp;gt; &amp;lt;/prestashop&amp;gt; </description>
+    </item>
+    
+    <item>
+      <title>Tax domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/tax/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/tax/</guid>
+      <description>Tax domain Tax Commands AddTaxCommand PrestaShop\PrestaShop\Core\Domain\Tax\Command\AddTaxCommand Adds new tax
+   Command details      Constructor parameters  $array $localizedNames $float $rate $bool $enabled    Handler class PrestaShop\PrestaShop\Adapter\Tax\CommandHandler\AddTaxHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Tax\CommandHandler\AddTaxHandlerInterface   Return type void    BulkDeleteTaxCommand PrestaShop\PrestaShop\Core\Domain\Tax\Command\BulkDeleteTaxCommand Deletes taxes on bulk action
+   Command details      Constructor parameters  $array $taxIds    Handler class PrestaShop\PrestaShop\Adapter\Tax\CommandHandler\BulkDeleteTaxHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Tax\CommandHandler\BulkDeleteTaxHandlerInterface   Return type void    BulkToggleTaxStatusCommand PrestaShop\PrestaShop\Core\Domain\Tax\Command\BulkToggleTaxStatusCommand Toggles taxes status on bulk action</description>
     </item>
     
     <item>
@@ -3040,6 +3603,17 @@ Code example Add SwitchType to your form.
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/taxes/</guid>
       <description>Resources for Taxes Tax    Name Format Required Max size Description     rate isFloat ✔️     active  ❌     deleted  ❌     name isGenericName ✔️ 32     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.w3.org/1999/xlink&amp;#34;&amp;gt; &amp;lt;tax&amp;gt; &amp;lt;id&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/id&amp;gt; &amp;lt;rate&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/rate&amp;gt; &amp;lt;active&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/active&amp;gt; &amp;lt;deleted&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/deleted&amp;gt; &amp;lt;name&amp;gt; &amp;lt;language id=&amp;#34;1&amp;#34;&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/language&amp;gt; &amp;lt;language id=&amp;#34;2&amp;#34;&amp;gt;&amp;lt;![CDATA[]]&amp;gt;&amp;lt;/language&amp;gt; &amp;lt;/name&amp;gt; &amp;lt;/tax&amp;gt; &amp;lt;/prestashop&amp;gt; </description>
+    </item>
+    
+    <item>
+      <title>TaxRulesGroup domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/tax-rules-group/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/tax-rules-group/</guid>
+      <description>TaxRulesGroup domain TaxRulesGroup Commands BulkDeleteTaxRulesGroupCommand PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\BulkDeleteTaxRulesGroupCommand Command responsible for multiple tax rules groups deletion
+   Command details      Constructor parameters  $array $taxRulesGroupIds    Handler class PrestaShop\PrestaShop\Adapter\TaxRulesGroup\CommandHandler\BulkDeleteTaxRulesGroupHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\CommandHandler\BulkDeleteTaxRulesGroupHandlerInterface   Return type void    BulkSetTaxRulesGroupStatusCommand PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\BulkSetTaxRulesGroupStatusCommand Command responsible for multiple tax rules groups status setting
+   Command details      Constructor parameters  $array $taxRulesGroupIds $bool $expectedStatus    Handler class PrestaShop\PrestaShop\Adapter\TaxRulesGroup\CommandHandler\BulkSetTaxRulesGroupStatusHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\CommandHandler\BulkToggleTaxRulesGroupStatusHandlerInterface   Return type void    DeleteTaxRulesGroupCommand PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\DeleteTaxRulesGroupCommand Command responsible for single tax rules group deletion</description>
     </item>
     
     <item>
@@ -3077,6 +3651,17 @@ At the moment this proof of concept works only on the CategoryController but it 
     </item>
     
     <item>
+      <title>Theme domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/theme/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/theme/</guid>
+      <description>Theme domain Theme Commands AdaptThemeToRTLLanguagesCommand PrestaShop\PrestaShop\Core\Domain\Theme\Command\AdaptThemeToRTLLanguagesCommand Class AdaptThemeToRTLLanguagesCommand adapts given theme to RTL languages.
+   Command details      Constructor parameters  $PrestaShop\PrestaShop\Core\Domain\Theme\ValueObject\ThemeName $themeName    Handler class PrestaShop\PrestaShop\Core\Domain\Theme\CommandHandler\AdaptThemeToRTLLanguagesHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Theme\CommandHandler\AdaptThemeToRTLLanguagesHandlerInterface   Return type void    DeleteThemeCommand PrestaShop\PrestaShop\Core\Domain\Theme\Command\DeleteThemeCommand Class DeleteThemeCommand deletes given theme.
+   Command details      Constructor parameters  $PrestaShop\PrestaShop\Core\Domain\Theme\ValueObject\ThemeName $themeName    Handler class PrestaShop\PrestaShop\Core\Domain\Theme\CommandHandler\DeleteThemeHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Theme\CommandHandler\DeleteThemeHandlerInterface   Return type void    EnableThemeCommand PrestaShop\PrestaShop\Core\Domain\Theme\Command\EnableThemeCommand Class EnableThemeCommand enables given Front Office theme for context�s shop.</description>
+    </item>
+    
+    <item>
       <title>Theme translation</title>
       <link>https://devdocs.prestashop.com/1.7/themes/reference/theme-translation/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -3096,16 +3681,6 @@ The following instructions only apply to PrestaShop 1.7.2 and later. In previous
 Inside the JS file you added with this hook, you need to create a global object containing your custom configuration:
 window.defaultTinyMceConfig = { [...] } and as you can see in the tinymce core file it will load it instead of the default core configuration.
 Keep in mind that the config is not completely replaced, it&amp;rsquo;s an Object.</description>
-    </item>
-    
-    <item>
-      <title>Tips and tricks</title>
-      <link>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-tips/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/development/internationalization/translation/translation-tips/</guid>
-      <description>Translation tips and tricks Adding new wordings Wordings for the Core and Native modules can only be translated if they are declared in PrestaShop&amp;rsquo;s default translation catalogue. Therefore, whenever a new wording is added to the core or to a native module, it must be added to the default catalogue as well.
-Normally you would have to manually add each wording the appropriate default catalogue files (located in the app/Resources/translations/default folder).</description>
     </item>
     
     <item>
@@ -3194,6 +3769,17 @@ Example title   </description>
     </item>
     
     <item>
+      <title>Webservice domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/webservice/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/webservice/</guid>
+      <description>Webservice domain Webservice Commands AddWebserviceKeyCommand PrestaShop\PrestaShop\Core\Domain\Webservice\Command\AddWebserviceKeyCommand Adds new webservice key which is used to access PrestaShop�s API
+   Command details      Constructor parameters  $string $key $string $description $bool $status $array $permissions $array $associatedShops    Handler class PrestaShop\PrestaShop\Adapter\Webservice\CommandHandler\AddWebserviceKeyHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Webservice\CommandHandler\AddWebserviceKeyHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Webservice\ValueObject\WebserviceKeyId    EditWebserviceKeyCommand PrestaShop\PrestaShop\Core\Domain\Webservice\Command\EditWebserviceKeyCommand Edits webservice key data
+   Command details      Constructor parameters  $int $webserviceKeyId    Handler class PrestaShop\PrestaShop\Adapter\Webservice\CommandHandler\EditWebserviceKeyHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Webservice\CommandHandler\EditWebserviceKeyHandlerInterface   Return type void    Webservice Queries GetWebserviceKeyForEditing PrestaShop\PrestaShop\Core\Domain\Webservice\Query\GetWebserviceKeyForEditing Get webservice key data for editing</description>
+    </item>
+    
+    <item>
       <title>Weight ranges</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/weight_ranges/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -3212,6 +3798,17 @@ Example title   </description>
 Type options    Option Type Default Description     choices array array By default Yes/No choices are defined   required boolean false Whether field is required or not    Required Javascript components None.
 Code example Add YesAndNoChoiceType to your form.
 &amp;lt;?php use Symfony\Component\Form\AbstractType; use PrestaShopBundle\Form\Admin\Type\YesAndNoChoiceType; class SomeType extends AbstractType { public function buildForm(FormBuilderInterface $builder, array $options) { $builder-&amp;gt;add(&amp;#39;yesandnochoicetype&amp;#39;, YesAndNoChoiceType::class, [ &amp;#39;choices&amp;#39; =&amp;gt; [ &amp;#39;Yes&amp;#39; =&amp;gt; true, &amp;#39;No&amp;#39; =&amp;gt; false, ], ]); } } Preview example   YesAndNoChoiceType rendered in form   </description>
+    </item>
+    
+    <item>
+      <title>Zone domain</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/zone/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/domain/references/zone/</guid>
+      <description>Zone domain Zone Commands AddZoneCommand PrestaShop\PrestaShop\Core\Domain\Zone\Command\AddZoneCommand Adds new zone with provided data.
+   Command details      Constructor parameters  $string $name $bool $enabled $array $shopAssociation    Handler class PrestaShop\PrestaShop\Adapter\Zone\CommandHandler\AddZoneHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Zone\CommandHandler\AddZoneHandlerInterface   Return type PrestaShop\PrestaShop\Core\Domain\Zone\ValueObject\ZoneId    BulkDeleteZoneCommand PrestaShop\PrestaShop\Core\Domain\Zone\Command\BulkDeleteZoneCommand Deletes zones on bulk action
+   Command details      Constructor parameters  $array $zoneIds    Handler class PrestaShop\PrestaShop\Adapter\Zone\CommandHandler\BulkDeleteZoneHandler  Implements:  PrestaShop\PrestaShop\Core\Domain\Zone\CommandHandler\BulkDeleteZoneHandlerInterface   Return type void    BulkToggleZoneStatusCommand PrestaShop\PrestaShop\Core\Domain\Zone\Command\BulkToggleZoneStatusCommand Toggles zones status on bulk action</description>
     </item>
     
     <item>
