@@ -85,10 +85,11 @@ Db class methods Execute a raw SQL request (SELECT only) &amp;lt;?php $request =
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/themes/getting-started/guidelines/</guid>
-      <description>Guidelines and coding standards Compatibility PHP Code Your PHP code should be compatible with the following versions:
- PrestaShop 1.7.0  ~ 1.7.3  : at least PHP 5.4 PrestaShop 1.7.4  : at least PHP 5.6 PrestaShop 1.7.7  : at least PHP 7.1  HTML / CSS / Javascript Your HTML/CSS/JS code should work with at least:
+      <description>Guidelines and coding standards Compatibility PHP Code Your PHP code should be compatible with PHP compatibility chart
+HTML / CSS / Javascript Your HTML/CSS/JS code should work with at least:
  Edge Firefox 45 Chrome 29.  Mobile-wise:
- iOS 8.4 Android Browser 4.</description>
+ iOS 8.4 Android Browser 4.4  Standards General Use spaces for indentation in every language (PHP, HTML, CSS, etc.):
+4 spaces for PHP files, 2 spaces for all other file types.</description>
     </item>
     
     <item>
@@ -2134,6 +2135,18 @@ Production dependencies    Package name From To Compare     beberlei/doctrineext
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/combinations/</guid>
       <description>Resources for Combinations Combination    Name Format Required Max size Description     id_product isUnsignedId ✔️  Product ID   location isString ❌ 255    ean13 isEan13 ❌ 13    isbn isIsbn ❌ 32    upc isUpc ❌ 12    mpn isMpn ❌ 40    quantity isInt ❌ 10    reference  ❌ 64    supplier_reference  ❌ 64    wholesale_price isNegativePrice ❌ 27    price isNegativePrice ❌ 20    ecotax isPrice ❌ 20    weight isFloat ❌     unit_price_impact isNegativePrice ❌ 20    minimal_quantity isUnsignedId ✔️     low_stock_threshold isInt ❌     low_stock_alert isBool ❌     default_on isBool ❌     available_date isDateFormat ❌     associations  ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Comparison between Classic translation system and New translation system</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/creation/module-translation/comparison/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/creation/module-translation/comparison/</guid>
+      <description>Comparison between Classic and New translation systems Module developers might be confused by both the Classic and New translation systems coexisting together. This page aims to help you choose the best one for your module.
+What translation system is best for my module? The best translation system for your module depends on two factors:
+ The minimum version of PrestaShop you intend to support:
+If you target 1.7.5 or earlier, you need to use the Classic system.</description>
     </item>
     
     <item>
