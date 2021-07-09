@@ -28,17 +28,6 @@ $ php -l &amp;lt;file&amp;gt; Syntax check only (lint) The linter can be run on 
     </item>
     
     <item>
-      <title>Configuration</title>
-      <link>https://devdocs.prestashop.com/1.7/modules/concepts/configuration/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/modules/concepts/configuration/</guid>
-      <description>Configuration Data can be saved in the shop database without requiring a module specific table to be created.
-The table configuration contains a list of key =&amp;gt; value(s) properties which can be accessed from anywhere, including in a module. The Configuration class is the interface allowing each module developer to get or store data in this table.
-Store configuration data &amp;lt;?php Configuration::updateValue(string $key, mixed $value); $key will be the reference to your data to reuse later.</description>
-    </item>
-    
-    <item>
       <title>Create your custom form factory</title>
       <link>https://devdocs.prestashop.com/1.7/development/components/grid/tutorials/work-with-search-form/custom-form-factory/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -57,16 +46,6 @@ Store configuration data &amp;lt;?php Configuration::updateValue(string $key, mi
       <description>Creating access to the Webservice Enable the webservice By default, the webservice feature is disabled on PrestaShop and needs to be switched on before the first use.
 Via the user interface Go in the PrestaShop back office, open the &amp;ldquo;Web service&amp;rdquo; page under the &amp;ldquo;Advanced Parameters&amp;rdquo; menu, and then choose &amp;ldquo;Yes&amp;rdquo; for the &amp;ldquo;Enable PrestaShop Webservice&amp;rdquo; option.
   Enabling Webservice   Programatically The Webservice switch is stored in the configuration table of PrestaShop.</description>
-    </item>
-    
-    <item>
-      <title>Db class</title>
-      <link>https://devdocs.prestashop.com/1.7/development/database/db/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/development/database/db/</guid>
-      <description>Using the database with the Db class Initialize connection to database &amp;lt;?php /** * @var \Db $db */ $db = \Db::getInstance(); The first call to this method initializes the link to the database, and return the same link to all the next calls. $db in this example will be reused in all the next examples.
-Db class methods Execute a raw SQL request (SELECT only) &amp;lt;?php $request = &amp;#39;SELECT `id_table` FROM `&amp;#39; .</description>
     </item>
     
     <item>
@@ -260,16 +239,6 @@ Do you need this?
       
       <guid>https://devdocs.prestashop.com/1.7/contribute/contribute-pull-requests/contribute_using_localhost/</guid>
       <description>How to become a Core Contributor If you&amp;rsquo;re reading this, thank you! This means you&amp;rsquo;re interested in contributing to PrestaShop. You probably are a PrestaShop developer, and your use of the project is slightly different from ours. For instance, there are few differences between PrestaShop 1.7 (the release) and the branch 1.7 of PrestaShop in the GitHub repository. This is because we create a release usable by everyone from our sources.</description>
-    </item>
-    
-    <item>
-      <title>DBQuery class</title>
-      <link>https://devdocs.prestashop.com/1.7/development/database/dbquery/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/development/database/dbquery/</guid>
-      <description>The DBQuery class The DBQuery class is a query builder which helps you create SQL queries. For instance:
-&amp;lt;?php $sql = new DbQuery(); $sql-&amp;gt;select(&amp;#39;*&amp;#39;); $sql-&amp;gt;from(&amp;#39;cms&amp;#39;, &amp;#39;c&amp;#39;); $sql-&amp;gt;innerJoin(&amp;#39;cms_lang&amp;#39;, &amp;#39;l&amp;#39;, &amp;#39;c.id_cms = l.id_cms AND l.id_lang = &amp;#39;.(int)$id_lang); $sql-&amp;gt;where(&amp;#39;c.active = 1&amp;#39;); $sql-&amp;gt;orderBy(&amp;#39;position&amp;#39;); return Db::getInstance()-&amp;gt;executeS($sql); Main methods  __toString() Generate and get the query. build() Generate and get the query (return a string). from(string $table, mixed $alias = null) Set table for FROM clause. groupBy(string $fields) Add a GROUP BY restriction.</description>
     </item>
     
     <item>
@@ -495,16 +464,6 @@ Let&amp;rsquo;s add hook related code to main module class demovieworderhooks:
       
       <guid>https://devdocs.prestashop.com/1.7/modules/sample-modules/extending-sf-form-with-upload-image-field/</guid>
       <description>Extending Symfony form with upload image field  Introduction In this tutorial we are going to build a module which extends Suppliers form (SELL -&amp;gt; Catalog -&amp;gt; Brands &amp;amp; Suppliers). This module will address the following need &amp;ldquo;I&amp;rsquo;d like to add an &amp;lsquo;upload image&amp;rsquo; field to the Supplier Add/Edit form because I want to display a new logo for each supplier on my shop. So this new field must allow me to add, edit and delete image files linked to a supplier.</description>
-    </item>
-    
-    <item>
-      <title>ObjectModel class</title>
-      <link>https://devdocs.prestashop.com/1.7/development/database/objectmodel/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/development/database/objectmodel/</guid>
-      <description>The ObjectModel class When needing to dive deep, you have to use the ObjectModel class. This is the main object of PrestaShop’s object model. It can be overridden… with precaution.
-It is an Active Record kind of class (see: Active record pattern). The table attributes or view attributes of PrestaShop’s database are encapsulated in this class. Therefore, the class is tied to a database record. After the object has been instantiated, a new record is added to the database.</description>
     </item>
     
     <item>
@@ -1866,6 +1825,17 @@ How do we use the UIKit? We use it by adding it into our npm dependency, and the
     </item>
     
     <item>
+      <title>Configuration storage</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/configuration/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/configuration/</guid>
+      <description>Configuration storage The Configuration storage of PrestaShop aims to address two needs.
+First, there are multiple situations where a single value has to be stored and be available easily. It can be a boolean to control order mode, it can be a limit for timeout: a simple key =&amp;gt; value(s) storage is needed to manage multiple settings in PrestaShop.
+Secondly, modules might sometimes need a simple storage system, and they should not have to create a new SQL table for such a simple need.</description>
+    </item>
+    
+    <item>
       <title>Release a native PrestaShop module</title>
       <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/release-a-native-ps-module/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1935,6 +1905,17 @@ Tabs registration In order to register new links, open your main module class.</
       <description>The Back Office Help sidebar Back Office controller returns Back Office HTML pages.
 Most of these Back Office pages have a common HTML structure:
  a layout at the top a menu navigation bar on the left the page content at the center a collapsable right sidebar that contains documentation  About the help sidebar content When the BO user clicks on the &amp;lsquo;Help&amp;rsquo; button, the sidebar opens and displays the related Documentation page for the Back Office page that the user browses.</description>
+    </item>
+    
+    <item>
+      <title>Cache</title>
+      <link>https://devdocs.prestashop.com/1.7/development/architecture/cache/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/architecture/cache/</guid>
+      <description>Cache Classes in the root namespace and overrides The /var/cache/&amp;lt;ENV&amp;gt;/class_index.php file contains the link between the class and the declaration file. If there is a caching issue, this file can safely be deleted.
+Smarty When the store&amp;rsquo;s front-end doesn&amp;rsquo;t quite reflect your changes and emptying the browser&amp;rsquo;s cache is not effective, try emptying the following folders:
+ /var/cache/&amp;lt;ENV&amp;gt;/smarty/cache /var/cache/&amp;lt;ENV&amp;gt;/smarty/compile  </description>
     </item>
     
     <item>
@@ -2120,15 +2101,6 @@ Production dependencies    Package name From To Compare     beberlei/doctrineext
     </item>
     
     <item>
-      <title>Code of Conduct</title>
-      <link>https://devdocs.prestashop.com/1.7/project/code-of-conduct/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/project/code-of-conduct/</guid>
-      <description>Code of Conduct The following code of conduct was originally published here. Our Pledge In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to make participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.</description>
-    </item>
-    
-    <item>
       <title>Combinations</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/combinations/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2195,6 +2167,16 @@ If you target 1.7.5 or earlier, you need to use the Classic system.</description
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/content_management_system/</guid>
       <description>Resources for Content management system Content    Name Format Required Max size Description     id_cms_category isUnsignedInt ❌  CMS Category ID   position  ❌     indexation  ❌     active  ❌     meta_description isGenericName ❌ 512    meta_keywords isGenericName ❌ 255    meta_title isGenericName ✔️ 255    head_seo_title isGenericName ❌ 255    link_rewrite isLinkRewrite ✔️ 128    content isCleanHtml ❌ 3999999999999     Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>Context</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/context/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/context/</guid>
+      <description>Context component The Context is a component first introduced with version 1.5 of PrestaShop. Its two goals are:
+ preventing developers from using global variables. enabling them to change the context of some methods.  The Context is a registry for PHP variables that were previously accessed as globals. It aims to standardize the way these variables are accessed, and to make the code more robust by getting rid of global vars.</description>
     </item>
     
     <item>
@@ -2359,6 +2341,27 @@ Code example &amp;lt;?php // path/to/your/CustomType.php  use PrestaShopBundle\F
     </item>
     
     <item>
+      <title>Db class</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/database/db/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/database/db/</guid>
+      <description>Using the database with the Db component Initialize connection to database /** @var \Db $db */ $db = \Db::getInstance(); The first call to this method initializes the link to the database, and return the same link to all the next calls. $db in this example will be reused in all the next examples.
+Read-only &amp;ldquo;slave&amp;rdquo; server In some cases, you might encounter this alternative:
+$db = Db::getInstance(_PS_USE_SQL_SLAVE_); If PrestaShop&amp;rsquo;s database user allows the use of MySQL slave servers in its architecture, then this last instance&amp;rsquo;s connection can be done on the slave servers.</description>
+    </item>
+    
+    <item>
+      <title>DBQuery class</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/database/dbquery/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/database/dbquery/</guid>
+      <description>The DBQuery class The DBQuery class is a query builder which helps you create SQL queries. For instance:
+$sql = new DbQuery(); $sql-&amp;gt;select(&amp;#39;*&amp;#39;); $sql-&amp;gt;from(&amp;#39;cms&amp;#39;, &amp;#39;c&amp;#39;); $sql-&amp;gt;innerJoin(&amp;#39;cms_lang&amp;#39;, &amp;#39;l&amp;#39;, &amp;#39;c.id_cms = l.id_cms AND l.id_lang = &amp;#39;.(int)$id_lang); $sql-&amp;gt;where(&amp;#39;c.active = 1&amp;#39;); $sql-&amp;gt;orderBy(&amp;#39;position&amp;#39;); return Db::getInstance()-&amp;gt;executeS($sql); Main methods  __toString() Generate and get the query. build() Generate and get the query (return a string). from(string $table, mixed $alias = null) Set table for FROM clause. groupBy(string $fields) Add a GROUP BY restriction.</description>
+    </item>
+    
+    <item>
       <title>Deliveries</title>
       <link>https://devdocs.prestashop.com/1.7/webservice/resources/deliveries/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -2474,6 +2477,39 @@ Using router via Link::getUrlSmarty  &amp;lt;?php use Link; // Generate url with
       
       <guid>https://devdocs.prestashop.com/1.7/webservice/resources/guests/</guid>
       <description>Resources for Guests Guest    Name Format Required Max size Description     id_customer isUnsignedId ❌  Customer ID   id_operating_system isUnsignedId ❌  Operating system ID   id_web_browser isUnsignedId ❌  Web browser ID   javascript isBool ❌     screen_resolution_x isInt ❌     screen_resolution_y isInt ❌     screen_color isInt ❌     sun_java isBool ❌     adobe_flash isBool ❌     adobe_director isBool ❌     apple_quicktime isBool ❌     real_player isBool ❌     windows_media isBool ❌     accept_language isGenericName ❌ 8    mobile_theme isBool ❌      Blank schema &amp;lt;prestashop xmlns:xlink=&amp;#34;http://www.</description>
+    </item>
+    
+    <item>
+      <title>HelperForm</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/helpers/helperform/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/helpers/helperform/</guid>
+      <description>The HelperForm class This helper is used to generate an edition form for an object of type ObjectModel. Example: editing the client&amp;rsquo;s profile.
+Form declaration Fields inside [brackets] are optional as per the HTML standard. Values between {curly braces} list the possible values for this field.
+$this-&amp;gt;fields_form = array( &amp;#39;legend&amp;#39; =&amp;gt; array( &amp;#39;title&amp;#39; =&amp;gt; $this-&amp;gt;l(&amp;#39;Edit carrier&amp;#39;), // This is the name of the fieldset, which can contain many option fields  &amp;#39;image&amp;#39; =&amp;gt; &amp;#39;.</description>
+    </item>
+    
+    <item>
+      <title>HelperList</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/helpers/helperlist/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/helpers/helperlist/</guid>
+      <description>The HelperList class This Helper is used to generate a table of elements. The elements can belong to ObjectModel-type objects, but they do not have to. Example: client list, order status list.
+List declaration Fields inside [brackets] are optional as per the HTML standard. Values between {curly braces} list the possible values for this field.
+$this-&amp;gt;fields_list = array( &amp;#39;country&amp;#39; =&amp;gt; array( // First column.  &amp;#39;title&amp;#39; =&amp;gt; $this-&amp;gt;l(&amp;#39;Country&amp;#39;), // Column name.</description>
+    </item>
+    
+    <item>
+      <title>HelperOptions</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/helpers/helperoptions/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/helpers/helperoptions/</guid>
+      <description>The HelperOptions class This helper is used to generate a configuration form, the values of which are stored in the configuration table. Example: the &amp;ldquo;Preferences&amp;rdquo; page.
+Options declaration Fields inside [brackets] are optional. Values between {curly braces} list the possible values for this field.
+$this-&amp;gt;fields_options = array( &amp;#39;general&amp;#39; =&amp;gt; array( [&amp;#39;title&amp;#39;] =&amp;gt; $this-&amp;gt;l(&amp;#39;Carrier options&amp;#39;), // The title of the fieldset. If missing, default is &amp;#39;Options&amp;#39;.  [&amp;#39;top&amp;#39;] =&amp;gt; $this-&amp;gt;l(&amp;#39;Text to display before the fieldset&amp;#39;), // This text is display right above the first.</description>
     </item>
     
     <item>
@@ -2765,6 +2801,16 @@ Everything will be fine, trust me. Info {{% notice info %}} This is pretty impor
       <guid>https://devdocs.prestashop.com/1.7/development/components/form/types-reference/number-min-max-filter/</guid>
       <description>NumberMinMaxFilterType The NumberMinMaxFilterType represents two NumberType fields - one holds minimum value of float number type and other holds maximum value. NumberType is one of the native symfony types.
 Type options    Option Type Default Description     min_field_options array array ( &amp;lsquo;attr&amp;rsquo; =&amp;gt; array ( &amp;lsquo;placeholder&amp;rsquo; =&amp;gt; $this-&amp;gt;trans(&amp;lsquo;Min&amp;rsquo;, [], &amp;lsquo;Admin.Global&amp;rsquo;)), ) Accepts all possible values that NumberType has   max_field_options array array ( &amp;lsquo;attr&amp;rsquo; =&amp;gt; array ( &amp;lsquo;placeholder&amp;rsquo; =&amp;gt; $this-&amp;gt;trans(&amp;lsquo;Max&amp;rsquo;, [], &amp;lsquo;Admin.</description>
+    </item>
+    
+    <item>
+      <title>ObjectModel class</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/database/objectmodel/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/database/objectmodel/</guid>
+      <description>The ObjectModel class When needing to dive deep, you have to use the ObjectModel class. This is the main object of PrestaShop’s object model. It can be overridden… with precaution.
+It is an Active Record kind of class (see: Active record pattern). The table attributes or view attributes of PrestaShop’s database are encapsulated in this class. Therefore, the class is tied to a database record. After the object has been instantiated, a new record is added to the database.</description>
     </item>
     
     <item>
