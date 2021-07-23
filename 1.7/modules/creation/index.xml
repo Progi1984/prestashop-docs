@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Getting started on PrestaShop Developer Documentation</title>
+    <title>Getting Started on PrestaShop Developer Documentation</title>
     <link>https://devdocs.prestashop.com/1.7/modules/creation/</link>
-    <description>Recent content in Getting started on PrestaShop Developer Documentation</description>
+    <description>Recent content in Getting Started on PrestaShop Developer Documentation</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language><atom:link href="https://devdocs.prestashop.com/1.7/modules/creation/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Tutorial: Creating your first module</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/creation/tutorial/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/creation/tutorial/</guid>
+      <description>Tutorial: Creating your first module Before you start writing code for your PrestaShop module, we recommend reading PrestaShop&amp;rsquo;s Coding standards. Configuring your IDE hints or using automated tools can help you make sure you follow the project&amp;rsquo;s standards properly. Let&amp;rsquo;s create a simple first module; this will enable us to better describe its structure. We will name it &amp;ldquo;My module&amp;rdquo;.
+First, create the module&amp;rsquo;s folder, in PrestaShop&amp;rsquo;s /modules folder. Let&amp;rsquo;s call it mymodule.</description>
+    </item>
+    
     <item>
       <title>Folder structure</title>
       <link>https://devdocs.prestashop.com/1.7/modules/creation/module-file-structure/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/modules/creation/module-file-structure/</guid>
-      <description>Module file structure A module is made of a lot of files, all stored in a folder that bears the same name as the module, that folder being in turn stored in the /modules folder at the root of the main PrestaShop folder: /modules/&amp;lt;name_of_the_module&amp;gt;/. A module published in an archive file must be in a same subfolder.
-Here are the possible files and folders for a PrestaShop 1.7 module:
-➜ module tree -L 3 .</description>
+      <description>Module file structure A module is made of a lot of files, all stored in a folder that bears the same name as the module, that folder being in turn stored in the /modules folder at the root of the main PrestaShop folder: /modules/&amp;lt;modulename&amp;gt;/.
+Your module can be called anything, as long as it only contains lowercase letters and numbers (/[a-z0-9]/). A module distributed in a zip archive file must also be placed in a subfolder within the zip file.</description>
     </item>
     
     <item>
@@ -23,8 +32,8 @@ Here are the possible files and folders for a PrestaShop 1.7 module:
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/modules/creation/adding-configuration-page/</guid>
-      <description>Adding a configuration page Your module can get a &amp;ldquo;Configure&amp;rdquo; link in the back office module list, and therefore let the user change some settings. This &amp;ldquo;Configure&amp;rdquo; link appears with addition of the getContent() method to your main class. This is a standard PrestaShop method: its sole existence sends a message to the back office, saying &amp;ldquo;there&amp;rsquo;s a configuration page in this module, display the configuration link&amp;rdquo;.
-But having a getContent() public method in the MyModule object only makes the &amp;ldquo;Configure&amp;rdquo; link appear; it does not create the configuration page out of nowhere.</description>
+      <description>Adding a configuration page Modules usually provide a dedicated configuration page, accessible through a &amp;ldquo;Configure&amp;rdquo; button in the Module Manager list, that allows the shop&amp;rsquo;s administrator to set up any options provided by the module.
+In difference with other controllers, the content of configuration page is handled directly in the module&amp;rsquo;s main class by the getContent() public method. PrestaShop will check if this method exists and will only display the &amp;ldquo;Configure&amp;rdquo; button if this method is declared.</description>
     </item>
     
     <item>

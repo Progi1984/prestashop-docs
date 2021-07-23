@@ -199,6 +199,16 @@ Main form This form is created by the controller which combines a few different 
     </item>
     
     <item>
+      <title>Tutorial: Creating your first module</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/creation/tutorial/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/creation/tutorial/</guid>
+      <description>Tutorial: Creating your first module Before you start writing code for your PrestaShop module, we recommend reading PrestaShop&amp;rsquo;s Coding standards. Configuring your IDE hints or using automated tools can help you make sure you follow the project&amp;rsquo;s standards properly. Let&amp;rsquo;s create a simple first module; this will enable us to better describe its structure. We will name it &amp;ldquo;My module&amp;rdquo;.
+First, create the module&amp;rsquo;s folder, in PrestaShop&amp;rsquo;s /modules folder. Let&amp;rsquo;s call it mymodule.</description>
+    </item>
+    
+    <item>
       <title>Why write documentation</title>
       <link>https://devdocs.prestashop.com/1.7/contribute/documentation/why/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -259,9 +269,8 @@ Media::addJsDef([ &amp;#39;myVueJsModuleRouteToSomeAction&amp;#39; =&amp;gt; $th
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/modules/creation/module-file-structure/</guid>
-      <description>Module file structure A module is made of a lot of files, all stored in a folder that bears the same name as the module, that folder being in turn stored in the /modules folder at the root of the main PrestaShop folder: /modules/&amp;lt;name_of_the_module&amp;gt;/. A module published in an archive file must be in a same subfolder.
-Here are the possible files and folders for a PrestaShop 1.7 module:
-➜ module tree -L 3 .</description>
+      <description>Module file structure A module is made of a lot of files, all stored in a folder that bears the same name as the module, that folder being in turn stored in the /modules folder at the root of the main PrestaShop folder: /modules/&amp;lt;modulename&amp;gt;/.
+Your module can be called anything, as long as it only contains lowercase letters and numbers (/[a-z0-9]/). A module distributed in a zip archive file must also be placed in a subfolder within the zip file.</description>
     </item>
     
     <item>
@@ -526,8 +535,8 @@ With widgets, module developers can display content everywhere the module is ask
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/modules/creation/adding-configuration-page/</guid>
-      <description>Adding a configuration page Your module can get a &amp;ldquo;Configure&amp;rdquo; link in the back office module list, and therefore let the user change some settings. This &amp;ldquo;Configure&amp;rdquo; link appears with addition of the getContent() method to your main class. This is a standard PrestaShop method: its sole existence sends a message to the back office, saying &amp;ldquo;there&amp;rsquo;s a configuration page in this module, display the configuration link&amp;rdquo;.
-But having a getContent() public method in the MyModule object only makes the &amp;ldquo;Configure&amp;rdquo; link appear; it does not create the configuration page out of nowhere.</description>
+      <description>Adding a configuration page Modules usually provide a dedicated configuration page, accessible through a &amp;ldquo;Configure&amp;rdquo; button in the Module Manager list, that allows the shop&amp;rsquo;s administrator to set up any options provided by the module.
+In difference with other controllers, the content of configuration page is handled directly in the module&amp;rsquo;s main class by the getContent() public method. PrestaShop will check if this method exists and will only display the &amp;ldquo;Configure&amp;rdquo; button if this method is declared.</description>
     </item>
     
     <item>
@@ -568,6 +577,17 @@ Table in DB but not in db_structure.sql With PrestaShop 1.7, some tables are now
       
       <guid>https://devdocs.prestashop.com/1.7/development/components/grid/tutorials/extend-grid-with-javascript/</guid>
       <description>How to extend a grid with Javascript extensions Introduction Javascript grid extensions supplement grid behavior and enhance user experience. For example, most grids contains SortingExtension which provides sorting by columns functionality, BulkActionCheckboxExtension which enables interactive selection of bulk actions and so on. But the fact is that most of grids will not necessarily need all features, so by using extensions we encourage to easily add or remove grid feature while loading only necessary javascript code.</description>
+    </item>
+    
+    <item>
+      <title>How to import Core JavaScript files</title>
+      <link>https://devdocs.prestashop.com/1.7/modules/concepts/templating/import-js/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/modules/concepts/templating/import-js/</guid>
+      <description>How to import Core JavaScript files  Most of the time, you will use the global JavaScript components object. However, in some cases, you might want to import a Core component using a static path, such as admin-dev/themes/new-theme/js/components/auto-complete-search.ts.
+We don&amp;rsquo;t recommend doing this. If you absolutely need it, make sure to remove the file extension from the import path:
+// Incorrect import AutoCompletSearch from &amp;#39;../../../../admin-dev/themes/new-theme/js/components/auto-complete-search.js&amp;#39; import AutoCompletSearch from &amp;#39;../../../../admin-dev/themes/new-theme/js/components/auto-complete-search.ts&amp;#39; // Correct import AutoCompletSearch from &amp;#39;.</description>
     </item>
     
     <item>
@@ -1825,17 +1845,6 @@ How do we use the UIKit? We use it by adding it into our npm dependency, and the
     </item>
     
     <item>
-      <title>Configuration storage</title>
-      <link>https://devdocs.prestashop.com/1.7/development/components/configuration/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://devdocs.prestashop.com/1.7/development/components/configuration/</guid>
-      <description>Configuration storage The Configuration storage of PrestaShop aims to address two needs.
-First, there are multiple situations where a single value has to be stored and be available easily. It can be a boolean to control order mode, it can be a limit for timeout: a simple key =&amp;gt; value(s) storage is needed to manage multiple settings in PrestaShop.
-Secondly, modules might sometimes need a simple storage system, and they should not have to create a new SQL table for such a simple need.</description>
-    </item>
-    
-    <item>
       <title>Release a native PrestaShop module</title>
       <link>https://devdocs.prestashop.com/1.7/project/maintainers-guide/release-a-native-ps-module/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -1905,6 +1914,19 @@ Tabs registration In order to register new links, open your main module class.</
       <description>The Back Office Help sidebar Back Office controller returns Back Office HTML pages.
 Most of these Back Office pages have a common HTML structure:
  a layout at the top a menu navigation bar on the left the page content at the center a collapsable right sidebar that contains documentation  About the help sidebar content When the BO user clicks on the &amp;lsquo;Help&amp;rsquo; button, the sidebar opens and displays the related Documentation page for the Back Office page that the user browses.</description>
+    </item>
+    
+    <item>
+      <title>Backward compatible configuration storage</title>
+      <link>https://devdocs.prestashop.com/1.7/development/components/configuration/backward-compatibility/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://devdocs.prestashop.com/1.7/development/components/configuration/backward-compatibility/</guid>
+      <description>Backward compatible configuration storage PrestaShop 1.7 keeps the 1.6 configuration class for backward compatibility.
+If you don&amp;rsquo;t need compatibility with 1.6 shops, we suggest using the Configuration service instead.
+Usage Store configuration data Configuration::updateValue(string $key, mixed $value): bool This method returns true if the operation is successful, false otherwise.
+Parameters:
+ $key Identifier to your data to reuse later. You can use any valid string, but by convention, identifiers are usually in ALL_CAPS_WITH_UNDERSCORES.</description>
     </item>
     
     <item>
@@ -2485,9 +2507,9 @@ Using router via Link::getUrlSmarty  &amp;lt;?php use Link; // Generate url with
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://devdocs.prestashop.com/1.7/development/components/helpers/helperform/</guid>
-      <description>The HelperForm class This helper is used to generate an edition form for an object of type ObjectModel. Example: editing the client&amp;rsquo;s profile.
-Form declaration Fields inside [brackets] are optional as per the HTML standard. Values between {curly braces} list the possible values for this field.
-$this-&amp;gt;fields_form = array( &amp;#39;legend&amp;#39; =&amp;gt; array( &amp;#39;title&amp;#39; =&amp;gt; $this-&amp;gt;l(&amp;#39;Edit carrier&amp;#39;), // This is the name of the fieldset, which can contain many option fields  &amp;#39;image&amp;#39; =&amp;gt; &amp;#39;.</description>
+      <description>The HelperForm component This helper can used to generate HTML forms easily.
+Note that HelperForm is based on Smarty and Bootstrap 3, and therefore is discouraged in Symfony controllers. Basic usage Removing all the optional fields, this is how to build a basic HelperForm element:
+$helper = new HelperForm(); $form = [ [ &amp;#39;form&amp;#39; =&amp;gt; [ &amp;#39;legend&amp;#39; =&amp;gt; [ &amp;#39;title&amp;#39; =&amp;gt; $this-&amp;gt;l(&amp;#39;Edit carrier&amp;#39;), &amp;#39;icon&amp;#39; =&amp;gt; &amp;#39;icon-cogs&amp;#39; ], &amp;#39;input&amp;#39; =&amp;gt; [ [ &amp;#39;type&amp;#39; =&amp;gt; &amp;#39;text&amp;#39;, &amp;#39;name&amp;#39; =&amp;gt; &amp;#39;shipping_method&amp;#39;, ], ], &amp;#39;submit&amp;#39; =&amp;gt; [ &amp;#39;title&amp;#39; =&amp;gt; $this-&amp;gt;l(&amp;#39;Save&amp;#39;), &amp;#39;class&amp;#39; =&amp;gt; &amp;#39;btn btn-default pull-right&amp;#39; ], ], ], ]; $helper-&amp;gt;generateForm($form); This specific code generates this HTML code:</description>
     </item>
     
     <item>
